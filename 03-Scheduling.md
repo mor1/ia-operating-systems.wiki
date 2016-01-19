@@ -1,50 +1,41 @@
 # Scheduling
 
-> Recall: OS needs to select a ready process and allocate it the CPU. When?
++ Scheduling Queues
++ Criteria
+    + Utilisation
+    + Throughput
+    + Turnaround time
+    + Waiting time
+    + Response time
++ CPU Scheduling
+    + Non-preemptive vs Preemptive
+    + Idling
++ Algorithms
+    + FCFS
+    + SJF
+    + SRTF
+    + Predicting burst length
+    + RR
+    + Static Priority
+    + Dynamic Priority
 
-+ ...a running process blocks (_running_ -> _blocked_)
-+ ...a process terminates (_running_ -> _exit_)
+# Scheduling Queues
 
-If scheduling decision is only taken under these conditions, the scheduler
-is said to be
-<!-- .element: class="fragment" data-fragment-index="1" -->
- _non-preemptive_.
-<!-- .element: class="fragment" data-fragment-index="1" -->
+<p class="stretch center">
+  <img src="scheduling-queues.png" />
+</p>
 
++ __Job Queue__: batch processes awaiting admission.
++ __Ready Queue__: set of all processes residing in main memory, ready and
+  waiting to execute.
++ __Wait Queue(s)__: set of processes waiting for an I/O device (or for other
+  processes)
 
-# Scheduling
-
-> Recall: OS needs to select a ready process and allocate it the CPU. When?
-
-+ ...a running process blocks (_running_ -> _blocked_)
-+ ...a process terminates (_running_ -> _exit_)
-+ ...a timer expires (_running_ -> _ready_)
-+ ...a waiting process unblocks (_blocked_ -> _ready_)
-
-Otherwise it is _preemptive_.
-
-
-# Non-preemptive
-
-+ Simple to implement:
-    + no timers, process gets the CPU for as long as desired
-- Open to _denial-of-service_:
-    - malicious or buggy process can refuse to yield
-
-Typically includes an _explicit_ `yield` system call or similar, plus _implicit_
-yields e.g., performing I/O, waiting.
-
-Examples: MS-DOS, Windows 3.11
-
-
-# Preemptive
-
-+ Solves denial-of-service:
-    + OS can simply preempt long-running process
-- More complex to implement:
-    - Timer management, concurrency issues
-
-Examples: Just about everything you can think of :)
++ Long-term & short-term schedulers:
+    + Job scheduler selects which processes should be brought into the ready
+      queue.
+    + CPU scheduler selects which process should be executed next and allocates
+      CPU.
 
 
 ----
@@ -109,17 +100,53 @@ But may penalise longer running sessions under heavy load.
 
 ----
 
-# Scheduling Algorithms
+# CPU Scheduling
 
-Now let's look at some actual algorithms. Specifically,
+> Recall: OS needs to select a ready process and allocate it the CPU. When?
 
-+ First Come First Served
-+ Shortest Job First
-+ Shortest Remaining-Time First
-+ Round-Robin
-+ Priority
++ ...a running process blocks (_running_ -> _blocked_)
++ ...a process terminates (_running_ -> _exit_)
 
-But first...
+If scheduling decision is only taken under these conditions, the scheduler
+is said to be
+<!-- .element: class="fragment" data-fragment-index="1" -->
+ _non-preemptive_.
+<!-- .element: class="fragment" data-fragment-index="1" -->
+
+
+# CPU Scheduling
+
+> Recall: OS needs to select a ready process and allocate it the CPU. When?
+
++ ...a running process blocks (_running_ -> _blocked_)
++ ...a process terminates (_running_ -> _exit_)
++ ...a timer expires (_running_ -> _ready_)
++ ...a waiting process unblocks (_blocked_ -> _ready_)
+
+Otherwise it is _preemptive_.
+
+
+# Non-preemptive
+
++ Simple to implement:
+    + no timers, process gets the CPU for as long as desired
+- Open to _denial-of-service_:
+    - malicious or buggy process can refuse to yield
+
+Typically includes an _explicit_ `yield` system call or similar, plus _implicit_
+yields e.g., performing I/O, waiting.
+
+Examples: MS-DOS, Windows 3.11
+
+
+# Preemptive
+
++ Solves denial-of-service:
+    + OS can simply preempt long-running process
+- More complex to implement:
+    - Timer management, concurrency issues
+
+Examples: Just about everything you can think of :)
 
 
 # Idle System
@@ -182,7 +209,18 @@ Three options:
 2. Halt processor until interrupt arrives
 3. Invent an idle process, always available to run
 
-Now for some actual scheduling algorithms...
+
+----
+
+# Scheduling Algorithms
+
+Now let's look at some actual algorithms. Specifically,
+
++ First Come First Served
++ Shortest Job First
++ Shortest Remaining-Time First
++ Round-Robin
++ Priority
 
 
 ----
