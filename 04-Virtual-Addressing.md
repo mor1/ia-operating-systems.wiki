@@ -123,6 +123,7 @@ address yes address address fault
 4. NB: process never sees physical address — simply manipulates logical addresses.
 5. OS has privilege to update relocation register.
 
+
 ----
 
 ## Allocation
