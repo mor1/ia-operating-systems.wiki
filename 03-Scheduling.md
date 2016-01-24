@@ -1,46 +1,146 @@
-# Scheduling
+# [03] Scheduling
 
-+ Scheduling Queues
+
+## Outline
+
++ Scheduling Concepts
+    + Queues
+    + Non-preemptive vs Preemptive
+    + Idling
 + Criteria
     + Utilisation
     + Throughput
-    + Turnaround time
-    + Waiting time
-    + Response time
-+ CPU Scheduling
-    + Non-preemptive vs Preemptive
-    + Idling
+    + Turnaround, Waiting, Response times
 + Algorithms
-    + FCFS
-    + SJF
-    + SRTF
+    + First-Come First-Served
+    + Shortest Job First
+    + Shortest Response Time First
     + Predicting burst length
-    + RR
-    + Static Priority
-    + Dynamic Priority
+    + Round Robin
+    + Static vs Dynamic Priority
 
-# Scheduling Queues
 
-<p class="stretch center">
-  <img src="scheduling-queues.png" />
+----
+
+# Scheduling Concepts
+
+
+## Queues
+
+<p class="center">
+  <img src="schedulers.png" />
 </p>
 
 + __Job Queue__: batch processes awaiting admission.
-+ __Ready Queue__: set of all processes residing in main memory, ready and
-  waiting to execute.
++ __Ready Queue__: processes in main memory, ready and waiting to execute.
 + __Wait Queue(s)__: set of processes waiting for an I/O device (or for other
   processes)
+    + __Job__ scheduler selects processes to put onto the ready queue.
+    + __CPU__ scheduler selects process to execute next and allocates CPU.
 
-+ Long-term & short-term schedulers:
-    + Job scheduler selects which processes should be brought into the ready
-      queue.
-    + CPU scheduler selects which process should be executed next and allocates
-      CPU.
+
+## Preemptive vs Non-preemptive
+
+> Recall: OS needs to select a ready process and allocate it the CPU. When?
+
++ ...a running process blocks (_running_ -> _blocked_)
++ ...a process terminates (_running_ -> _exit_)
+
+If scheduling decision is only taken under these conditions, the scheduler
+is said to be
+<!-- .element: class="fragment" data-fragment-index="1" -->
+ _non-preemptive_.
+<!-- .element: class="fragment" data-fragment-index="1" -->
+
+
+## Preemptive vs Non-preemptive
+
+> Recall: OS needs to select a ready process and allocate it the CPU. When?
+
++ ...a running process blocks (_running_ -> _blocked_)
++ ...a process terminates (_running_ -> _exit_)
++ ...a timer expires (_running_ -> _ready_)
++ ...a waiting process unblocks (_blocked_ -> _ready_)
+
+Otherwise it is _preemptive_.
+
+
+## Non-preemptive
+
++ Simple to implement:
+    + no timers, process gets the CPU for as long as desired
+- Open to _denial-of-service_:
+    - malicious or buggy process can refuse to yield
+
+Typically includes an _explicit_ `yield` system call or similar, plus _implicit_
+yields e.g., performing I/O, waiting.
+
+Examples: MS-DOS, Windows 3.11
+
+
+## Preemptive
+
++ Solves denial-of-service:
+    + OS can simply preempt long-running process
+- More complex to implement:
+    - Timer management, concurrency issues
+
+Examples: Just about everything you can think of :)
+
+
+## Idling
+
+We will usually assume that there's always something ready to run. But what if
+there isn't?
+
+This is quite an important question on modern machine where the
+common case is \>50% idle.
+
+
+## Idling
+
+Three options:
+
+1. Busy wait in scheduler, e.g., Windows 9x
+    + quick response time
+    - ugly, useless
+
+
+## Idling
+
+Three options:
+
+1. Busy wait in scheduler
+2. Halt processor until interrupt arrives, e.g., modern OSs
+    + saves power (and heat!)
+    + increases processor lifetime
+    - might take too long to stop and start.
+
+
+## Idling
+
+Three options:
+
+1. Busy wait in scheduler
+2. Halt processor until interrupt arrives
+3. Invent an idle process, always available to run
+    + Gives uniform structure
+    + Could run housekeeping
+    - Uses some memory
+    - Might slow interrupt response
+
+----
+
++ In general there is a trade-off between responsiveness and usefulness.
++ Consider the important resources and the system complexity.
 
 
 ----
 
 # Scheduling Criteria
+
+
+## Scheduling Criteria
 
 Typically one expects to have more than one option -- more than one process is
 _Runnable_.
@@ -100,130 +200,8 @@ But may penalise longer running sessions under heavy load.
 
 ----
 
-# CPU Scheduling
-
-> Recall: OS needs to select a ready process and allocate it the CPU. When?
-
-+ ...a running process blocks (_running_ -> _blocked_)
-+ ...a process terminates (_running_ -> _exit_)
-
-If scheduling decision is only taken under these conditions, the scheduler
-is said to be
-<!-- .element: class="fragment" data-fragment-index="1" -->
- _non-preemptive_.
-<!-- .element: class="fragment" data-fragment-index="1" -->
-
-
-# CPU Scheduling
-
-> Recall: OS needs to select a ready process and allocate it the CPU. When?
-
-+ ...a running process blocks (_running_ -> _blocked_)
-+ ...a process terminates (_running_ -> _exit_)
-+ ...a timer expires (_running_ -> _ready_)
-+ ...a waiting process unblocks (_blocked_ -> _ready_)
-
-Otherwise it is _preemptive_.
-
-
-# Non-preemptive
-
-+ Simple to implement:
-    + no timers, process gets the CPU for as long as desired
-- Open to _denial-of-service_:
-    - malicious or buggy process can refuse to yield
-
-Typically includes an _explicit_ `yield` system call or similar, plus _implicit_
-yields e.g., performing I/O, waiting.
-
-Examples: MS-DOS, Windows 3.11
-
-
-# Preemptive
-
-+ Solves denial-of-service:
-    + OS can simply preempt long-running process
-- More complex to implement:
-    - Timer management, concurrency issues
-
-Examples: Just about everything you can think of :)
-
-
-# Idle System
-
-We will usually assume that there's always something ready to run. But what if
-there isn't?
-
-This is quite an important question on modern machine where the
-common case is \>50% idle.
-
-
-# Idle System
-
-Three options:
-
-1. Busy wait in scheduler, e.g., Windows 9x
-    + quick response time
-    - ugly, useless
-
-
-# Idle System
-
-Three options:
-
-1. Busy wait in scheduler
-2. Halt processor until interrupt arrives, e.g., modern OSs
-    + saves power (and heat!)
-    + increases processor lifetime
-    - might take too long to stop and start.
-
-
-# Idle System
-
-Three options:
-
-1. Busy wait in scheduler
-2. Halt processor until interrupt arrives
-3. Invent an idle process, always available to run
-    + Gives uniform structure
-    + Could run housekeeping
-    - Uses some memory
-    - Might slow interrupt response
-
-Note:
-+ In general there is a trade-off between responsiveness and usefulness.
-+ Consider the important resources and the system complexity.
-
-Also:
-1. most "big" machines use idle processes, while "small" machines halt
-   processor.
-2. laptops and (increasingly) personal workstations do the halt thing across the
-   entire system (e.g. ACPI)
-
-
-# Idle System
-
-Three options:
-
-1. Busy wait in scheduler
-2. Halt processor until interrupt arrives
-3. Invent an idle process, always available to run
-
-
-----
-
 # Scheduling Algorithms
 
-Now let's look at some actual algorithms. Specifically,
-
-+ First Come First Served
-+ Shortest Job First
-+ Shortest Remaining-Time First
-+ Round-Robin
-+ Priority
-
-
-----
 
 ## First-Come First-Served (FCFS)
 
@@ -262,8 +240,6 @@ Arriving in reverse order is _three times as good_!
 + FCFS is simple but not terribly robust to different arrival processes
 
 
-----
-
 ## Shortest Job First (SJF)
 
 Intuition from FCFS leads us to _shortest job first_ (SJF) scheduling.
@@ -298,8 +274,6 @@ It minimises average waiting time for a given set of processes
 What might go wrong?
 
 
-----
-
 ## Shortest Remaining-Time First (SRTF)
 
 Simply a preemptive version of SJF: preempt the running process if a new process
@@ -317,7 +291,6 @@ As before:
 | P2      |            2 |          4 |
 | P3      |            4 |          1 |
 | P4      |            5 |          4 |
-
 
 Waiting time for P1=9, P2=1, P3=0, P4=2
 
@@ -338,14 +311,12 @@ necessarily -- why?
 <!-- .element: class="fragment" data-fragment-index="2" -->
 
 
-----
-
 ### Predicting Burst Lengths
 
-+ For both SJF and SRTF require the next "burst length" for
-  each process $\implies$ need to estimate it.
-+ Can be done by using the length of previous CPU
-  bursts, using exponential averaging:
++ For both SJF and SRTF require the next "burst length" for each process
+  $\implies$ need to estimate it.
++ Can be done by using the length of previous CPU bursts, using exponential
+  averaging:
 
   1. $t_n$ = actual length of $n^{th}$ CPU burst.
   2. $\tau_{n+1}$ = predicted value for next CPU burst.
@@ -379,8 +350,6 @@ Note:
         priorities when increased load.
 
 
-----
-
 ## Round Robin
 
 A preemptive scheduling scheme for time-sharing systems.
@@ -408,8 +377,6 @@ But tricky to  choose the correct size quantum, q:
 + q too large -> FCFS/FIFO
 + q too small -> context switch overhead too high.
 
-
-----
 
 ## Priority Scheduling
 
@@ -457,8 +424,6 @@ run..._
 This is the biggest problem with static priority systems: a low priority process
 is not guaranteed to run -- ever!
 
-
-----
 
 ## Dynamic Priority Scheduling
 

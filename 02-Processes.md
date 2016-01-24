@@ -1,23 +1,27 @@
-# Processes
+# [02] Processes
+
+
+## Outline
 
 + Concept
     + Relationship to a program
     + What is a process?
+
 + Lifecycle
     + Creation
     + Termination
     + Blocking
+
 + Management
     + Process Control Blocks
     + Context Switching
-+ Threads
-    + What is a thread?
-    + User vs Kernel threads
-    + Thread Control Block
-    + Lightweight processes
+    + Threads
 
 
 ----
+
+# Process Concepts
+
 
 ## What is a process?
 
@@ -27,41 +31,38 @@ Process != Program
 + A program is __static__, on-disk
 + A process is __dynamic__, a program _in execution_
 
-On a batch system, might refer to jobs instead of processes.
+On a batch system, might refer to _jobs_ instead of processes.
 
 
 ## What is a process?
 
-+ OS unit of protection and resource allocation
++ Unit of protection and resource allocation
     + So you may have multiple copies of a process running
-    + Each process is presented as executing on a _virtual processor_
+    + Each process executed on a _virtual processor_
 + Has a virtual address space (_See Lecture 4_)
 + Has one or more threads, each of which has
     1. __Program Counter__: which instruction is executing
     2. __Stack__: temporary variables, parameters, return addresses, etc.
-+ Plus a __Data Section__ for global variables, shared among threads
++ ...and __Data Section__: global variables shared among threads
 
 
 ## Process States
 
-<p class="stretch center">
-  <img src="process-states.png" />
+<p class="center">
+  <img src="proc-5state-big.png" />
 </p>
 
-<small>
-
-+ _New_: the process is being created
++ _New_: being created
 + _Running_: instructions are being executed
-+ _Ready_: the process is waiting for the CPU (and is prepared to run at any
-  time)
-+ _Blocked_: the process is waiting for some event to occur (and cannot run
-  until it does)
-+ _Exit_: the process has finished execution
-
-</small>
++ _Ready_: waiting for the CPU, ready to run
++ _Blocked_: stopped, waiting for an event to occur
++ _Exit_: has finished execution
 
 
 ----
+
+# Process Lifecycle
+
 
 ## Process Creation
 
@@ -70,7 +71,7 @@ On a batch system, might refer to jobs instead of processes.
 
 + Resource sharing:
     + parent and children share all resources.
-    + children share subset of parent’s resources.
+    + children share subset of parent's resources.
     + parent and child share no resources.
 
 
@@ -99,16 +100,14 @@ On a batch system, might refer to jobs instead of processes.
 
 ### Examples
 
-Unix:
+**Unix**:
 + `fork()` system call creates a child process, cloned from parent; then
 + `execve()` system call used to replace the process' memory space with a new
   program.
 
-NT/2K/XP:
+__NT/2K/XP__:
 + `CreateProcess()` system call includes name of program to be executed.
 
-
-----
 
 ## Process Termination
 
@@ -117,7 +116,7 @@ NT/2K/XP:
 1. Process executes last statement and asks the operating system to delete it
    (exit):
     + output data from child to parent (wait)
-    + process’ resources are deallocated by the OS.
+    + process' resources are deallocated by the OS.
 
 
 ## Process Termination
@@ -154,8 +153,6 @@ NT/2K/XP
 + `TerminateProcess()` for others.
 
 
-----
-
 ## Blocking
 
 + In general a process blocks on an event, e.g.
@@ -164,18 +161,16 @@ NT/2K/XP
 + Assume OS provides some kind of general-purpose blocking primitive, e.g.
   `await()`.
 + Need care handling concurrency issues, e.g.
-
           if(no key being pressed) {
              await(keypress);
              print("Key has been pressed!\n");
           }
           // handle keyboard input
-
-  + What happens if a key is pressed at the first ’{’ ?
+  + What happens if a key is pressed at the first '{' ?
   + Complicated! Next year... Ignore for now :)
 
 
-# CPU IO Burst Cycle
+## CPU IO Burst Cycle
 
 + Process execution consists of a cycle of CPU execution and I/O wait.
 + Processes can be described as either:
@@ -185,10 +180,10 @@ NT/2K/XP
        bursts.
 
 
-# CPU IO Burst Cycle
+## CPU IO Burst Cycle
 
-<p class="stretch center">
-  <img src="burst-cycle.png" />
+<p class="center">
+  <img src="cpu-io.png" />
 </p>
 
 Observe that most processes execute for at most a few milliseconds before
@@ -199,64 +194,70 @@ We need multiprogramming to obtain decent overall CPU utilisation.
 
 ----
 
-## Process Management
+# Process Management
 
 
-### Process Control Block
+## Process Control Block
 
 <div class="left" style="width:65%">
-<p>
-OS maintains information about every process in a data structure called a
-_process control block_ (PCB). The _Process Context_ (highlighted) is the machine environment during the time
-the process is actively using the CPU:
-</p>
-<ul>
- <li>program counter,</li>
- <li>general purpose registers,</li>
- <li>processor status register,</li>
- <li>[ caches, TLBs, page tables, ... ]</li>
-</ul>
+  <p>
+    OS maintains information about every process in a data structure called a
+    _process control block_ (PCB). The _Process Context_ (highlighted) is the
+    machine environment during the time the process is actively using the CPU:
+  </p>
+  <ul>
+    <li>program counter,</li>
+    <li>general purpose registers,</li>
+    <li>processor status register,</li>
+    <li>[ caches, TLBs, page tables, ... ]</li>
+  </ul>
 </div>
 
-<p class="right" style="layout:float; width:35%">
+<div class="right" style="layout:float; width:35%">
   <img src="pcb.png" />
-</p>
+</div>
 
 
-### Context Switching
+## Context Switching
 
-<p class="stretch center">
-  <img src="context-switch.png" />
-</p>
+<div class="left" style="width:65%">
+  <ul>
+    <li>To switch between processes, the OS must:</li>
+    <ul>
+      <li>save the context of the currently executing process (if any), and</li>
+      <li>restore the context of that being resumed.</li>
+    </ul>
+    <li>
+      Note this is _wasted time_ -- no useful work is carried out while
+      switching
+    </li>
+    <li>Time taken depends on hardware support</li>
+      <ul>
+        <li>From nothing, to</li>
+        <li>Save/load multiple registers to/from memory, to</li>
+        <li>Complete hardware "task switch"</li>
+      </ul>
+  </ul>
+</div>
 
-+ To switch between processes, the OS must:
-  + save the context of the currently executing process (if any), and
-  + restore the context of that being resumed.
-+ Note this is _wasted time_ -- no useful work is carried out while switching
-+ Time taken depends on hardware support
-  + From nothing, to
-  + Save/load multiple registers to/from memory, to
-  + Complete hardware "task switch"
+<div class="right" style="layout:float;width:35%">
+  <img src="pswitch.png" />
+</div>
 
-
-----
 
 ## Threads
 
-        + • Threads are en66es managed by the scheduler
-        + – Represents an individual execu6on context
-        + – A thread control block (TCB) holds the
+A __thread__ represents an individual execution context.
 
+Threads are managed by a __scheduler__ that determines which thread to run.
 
-## User vs Kernel Threads
-        + • Threads run in the address spaces of their process
-        + – (and some6mes in the kernel address space)
+Each thread has an associated __Thread Control Block__ (TCB) with metadata about
+the thread: saved context (registers, including stack pointer), scheduler info,
+etc.
 
+__Context switches__ occur when the OS saves the state of one thread and
+restores the state of another. If between threads in different processes,
+process state also switches
 
-## Thread Control Block
-        + (saved context (registers, including stack pointer), scheduler info, etc)
-        + • Context switches occur when the OS saves the state of one thread and restores the state of another
-        + – If a switch is between threads in different processes, then process state is also switched – e.g., the address
-
-
-## Lightweight Processes
+Threads visible to the OS are __kernel threads__ -- may execute in kernel or
+address user space. 
