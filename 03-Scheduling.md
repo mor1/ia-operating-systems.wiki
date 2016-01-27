@@ -216,27 +216,20 @@ E.g. given the following demand:
 | P2      |          4 |
 | P3      |          7 |
 
+
+## Example: FCFS
+
 Consider the average waiting time under different arrival orders
 
+__P1, P2, P3__: Waiting time P1=0, P2=25, P3=29. Average waiting time: (0 +
+25 + 29)/3 = 18
 
-### Example
-
-__P1, P2, P3__
-+ Waiting time for P1=0, P2=25, P3=29
-+ Average waiting time: (0 + 25 + 29)/3 = 18
-
-__P3, P2, P1__
-+ Waiting time for P1=11, P2=7, P3=0
-+ Average waiting time: (11 + 7 + 0)/3 = 6
-
-
-### Result
+__P3, P2, P1__: Waiting time P1=11, P2=7, P3=0. Average waiting time: (11 +
+7 + 0)/3 = 6
 
 Arriving in reverse order is _three times as good_!
-
 + The first case is poor due to the _convoy effect_: later processes are held up
   behind a long-running first process.
-
 + FCFS is simple but not terribly robust to different arrival processes
 
 
@@ -251,7 +244,7 @@ Intuition from FCFS leads us to _shortest job first_ (SJF) scheduling.
 + Use, e.g., FCFS to break ties
 
 
-### Example
+## Example: SJF
 
 | Process | Arrival Time | Burst Time |
 | ------- |   ---------- | ---------- |
@@ -260,18 +253,11 @@ Intuition from FCFS leads us to _shortest job first_ (SJF) scheduling.
 | P3      |            4 |          1 |
 | P4      |            5 |          4 |
 
-Waiting time for P1=0, P2=6, P3=3, P4=7
+Waiting time for P1=0, P2=6, P3=3, P4=7. Average waiting time: (0+6+3+7)/4 = 4
 
-Average waiting time: (0+6+3+7)/4 = 4
-
-
-### Result
-
-SJF is optimal with respect to average waiting time
-
-It minimises average waiting time for a given set of processes
-
-What might go wrong?
+SJF is optimal with respect to average waiting time:
+  * It minimises average waiting time for a given set of processes
+  * What might go wrong?
 
 
 ## Shortest Remaining-Time First (SRTF)
@@ -281,7 +267,7 @@ arrives with a CPU burst length less than the remaining time of the current
 executing process.
 
 
-### Example
+## Example: SRTF
 
 As before:
 
@@ -292,12 +278,12 @@ As before:
 | P3      |            4 |          1 |
 | P4      |            5 |          4 |
 
-Waiting time for P1=9, P2=1, P3=0, P4=2
+Waiting time for P1=9, P2=1, P3=0, P4=2.
 
 Average waiting time: (9+1+0+2)/4 = 3
 
 
-### Result
+## Example: SRTF
 
 Surely this is optimal in the face of new runnable processes arriving? Not
 necessarily -- why?
@@ -311,7 +297,7 @@ necessarily -- why?
 <!-- .element: class="fragment" data-fragment-index="2" -->
 
 
-### Predicting Burst Lengths
+## Predicting Burst Lengths
 
 + For both SJF and SRTF require the next "burst length" for each process
   $\implies$ need to estimate it.
@@ -324,7 +310,7 @@ necessarily -- why?
      \[\tau_{n+1} = \alpha t_n + (1-\alpha) \tau_n \]
 
 
-### Predicting Burst Lengths
+## Predicting Burst Lengths
 
 + If we expand the formula we get:
 
@@ -335,7 +321,7 @@ necessarily -- why?
 where $\tau_{0}$ is some constant.
 
 
-### Predicting Burst Lengths
+## Predicting Burst Lengths
 
 + Choose value of $\alpha$ according to our belief about the system, e.g.\ if we
   believe history irrelevant, choose $\alpha \approx 1$ and then get $\tau_{n+1}
@@ -362,7 +348,7 @@ A preemptive scheduling scheme for time-sharing systems.
   queue.
 
 
-## Round Robin
+## Round Robin: Properties
 
 Round robin has some nice properties:
 
@@ -435,7 +421,7 @@ priorities to change over time.
     + Once process runs, reset effective priority.
 
 
-### E.g., computed priority
+## Example: Computed Priority
 
 + First used in Dijkstra's THE
     + timeslots: ...,t,t+1,...

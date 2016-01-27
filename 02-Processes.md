@@ -6,12 +6,10 @@
 + Concept
     + Relationship to a program
     + What is a process?
-
 + Lifecycle
     + Creation
     + Termination
     + Blocking
-
 + Management
     + Process Control Blocks
     + Context Switching

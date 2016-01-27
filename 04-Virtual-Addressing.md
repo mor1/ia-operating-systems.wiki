@@ -13,9 +13,6 @@
     + Scheduling
     + Fragmentation
     + Compaction
-+ Paged Virtual Memory
-    + Concepts
-    + Pros and Cons
 
 
 ----
@@ -262,9 +259,9 @@ Note:
 
 ## Compaction
 
-<div class="right" style="width:45%;">
+<p class="center" style="width:45%;">
   <img src="compaction.png"/>
-</div>
+</p>
 
   * Choosing optimal strategy quite tricky. Note that:
     + Require run-time relocation.
@@ -273,64 +270,3 @@ Note:
     + Some machines used to have hardware support (e.g. CDC Cyber).
   * Also get fragmentation in backing store, but in this case compaction not
     really viable
-
-
-----
-
-# Paged Virtual Memory
-
-
-## Paged Virtual Memory
-
-<p class="center" style="width:55%">
-  <img src="paging-basic-compact.png" />
-</p>
-
-Another solution is to allow a process to exist in non-contiguous memory, i.e.
-  * divide __physical__ memory into __frames__, small fixed-size blocks
-  * divide __logical__ memory into __pages__, same size blocks pages (typically
-    4K)
-  * each CPU-generated address is a page number _p_ with page offset _o_.
-  * page table contains associated frame number _f_
-  * usually have |_p_| >> |_f_| so also record whether mapping valid.
-
-
-## Paging Pros and Cons
-
-<img src="mm-log-addr.png" />
-
-1. Hardware support required -- frequently defines the page size
-2. typically a power of 2 ranging from 512 to 8192 bytes
-3. selection of power of 2 is to make address munging easy
-4. logical addr space size _2m_ and page size _2n_ means _p_ is _m−n_ bits and
-   _o_ is _m_ bits long.
-5. NB paging is itself a form of dynamic relocation --- simply change page table
-   to reflect movement of page in memory
-6. similar to using a set of base+limit registers for each page in memory
-
-
-## Paging Pros and Cons
-
-<img src="log2phys.png" style="width:35%"/>
-
-* memory allocation becomes easier but OS must keep page table per process
-* no external fragmentation (in physical memory at least).
-    * but get internal fragmentation.
-    * process may not use all of final page
-    * suggests use of small page sizes, but have significant overhead per page -
-      table entries etc and disk I/O is more efficient with larger pages
-    * typically 2-4 K bytes nowadays (mem cheaper)
-
-
-## Paging Pros and Cons
-
-* Clear separation between user and system view of memory usage.
-    1. user sees single logical address space; system does hard work
-    2. user cannot address memory it doesn't own -- cannot reference a page it
-       doesn't have access to
-    3. OS can map system resources into user address space e.g. I/O buffer
-    4. OS must keep track of free memory; typically in frame table 8
-
-* additional overhead on context switching
-    1. per process page table must be mapped into h/w on context switch
-    2. page table itself may be large and extend into phys memory
