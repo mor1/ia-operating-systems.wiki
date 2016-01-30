@@ -36,9 +36,9 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.
   * divide __physical__ memory into __frames__, small fixed-size blocks
   * divide __logical__ memory into __pages__, same size blocks pages (typically
     4K)
-  * each CPU-generated address is a page number _p_ with page offset _o_.
-  * page table contains associated frame number _f_
-  * usually have |_p_| >> |_f_| so also record whether mapping valid.
+  * each CPU-generated address is a page number $p$ with page offset $o$.
+  * page table contains associated frame number $f$
+  * usually have $|p| \gg |f|$ so also record whether mapping valid.
 
 
 ## Paging Pros and Cons
@@ -50,8 +50,8 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.
 + Hardware support required -- frequently defines the page size, typically a
   power of 2 (making address fiddling easy) ranging from 512 to 8192 bytes
   (0.5kB -- 8kB)
-+ Logical address space of _2m_ and page size _2n_ gives _p = m-n_ bits and _o
-   = m_ bits
++ Logical address space of $2m$ and page size $2n$ gives $p = m-n$ bits and $o =
+   m$ bits
 + Note that paging is itself a form of dynamic relocation: simply change page
   table to reflect movement of page in memory. This is similar to using a set of
   _base + limit_ registers for each page in memory
@@ -67,9 +67,9 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.
     * No external fragmentation (in physical memory at least), but get internal
       fragmentation: a process may not use all of final page
     * Indicates use of small page sizes -- but there's a significant per-page
-      overhead: the __Page Table Entries__ (PTEs) themselves, plus that disk I/O
+      overhead: the __Page Table Entries__ (PTEs) themselves, plus that disk IO
       is more efficient with larger pages
-    * Typically 2-4 K bytes nowadays (mem cheaper)
+    * Typically 2-4kB nowadays (memory cheaper)
 
 
 ## Paging Pros and Cons
@@ -78,7 +78,7 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.
     * Process sees single logical address space; OS does the hard work
     * Process cannot address memory they don't own -- cannot reference a page it
       doesn't have access to
-    * OS can map system resources into user address space e.g. I/O buffer
+    * OS can map system resources into user address space e.g. IO buffer
     * OS must keep track of free memory; typically in frame table 8
 * Adds overhead to context switching
     * Per process page table must be mapped into hardware on context switch
@@ -92,7 +92,7 @@ Rely on hardware support:
     + One register per page, OS loads registers on context switch
     + e.g., PDP-11 16 bit address, 8kB pages thus 8 PT registers
     + each memory reference goes through these so they must be fast
-+ Ok for small PTs but what if we have many pages (typically_O(10^6))
++ Ok for small PTs but what if we have many pages (typically $O(10^6)$)
     + Solution: Keep PT in memory, then just one MMU register needed, the Page
       Table Base Register (PTBR)
     + OS switches this when switching process
@@ -144,8 +144,9 @@ found in TLB. Example:
   <img src="mpts.png" />
 </p>
 
-Most modern systems can support very large (2^32, 2^64) address spaces, leading
-to very large PTs which we don't really want to keep all of in main memory.
+Most modern systems can support very large ($2^{32}$, $2^{64}$) address spaces,
+leading to very large PTs which we don't really want to keep all of in main
+memory.
 
 Solution is to split the PT into several sub-parts, e.g., two, and then page the
 page table:
@@ -158,7 +159,7 @@ page table:
 ## Example: VAX
 
 A 32 bit architecture with 512 byte pages:
-  * Logical address space divided into 4 sections of 2^30 bytes
+  * Logical address space divided into 4 sections of $2^{30}$ bytes
   * Top 2 address bits designate __section__
   * Next 21 bits designate __page__ within section
   * Final 9 bits designate __page offset__
@@ -166,7 +167,7 @@ A 32 bit architecture with 512 byte pages:
     1MB
 
 For 64 bit architectures, two-level paging is not enough: add further levels.
-  * For 4kB pages need 2^52 entries in PT using 1 level PT
+  * For 4kB pages need $2^{52}$ entries in PT using 1 level PT
   * For 2 level PT with 32 bit outer PT, we'd still need 16GB for the outer PT
 
 Even some 32 bit machines have > 2 levels: SPARC (32 bit) has 3 level paging
@@ -247,7 +248,7 @@ shared code on this laptop. (Though nowadays, see unikernels!)
 _Virtual addressing_ allows us to introduce the idea of __virtual memory__
   * Already have valid or invalid page translations; introduce  "non-resident
     designation and put such pages on a non-volatile backing store
-  * Processes access non-resident memory just as if it were ‘the real thing’.
+  * Processes access non-resident memory just as if it were "the real thing".
 
 __Virtual memory__ (VM) has several benefits:
   * __Portability__: programs work regardless of how much actual memory present;
@@ -282,8 +283,8 @@ Then whenever we receive a page fault, check PTE:
   * if due to invalid reference, kill process
   * otherwise due to non-resident page, so "page in" the desired page:
       * find a free frame in memory
-      * initiate disk I/O to read in the desired page
-      * when I/O is finished modify the PTE for this page to show that it is now
+      * initiate disk IO to read in the desired page
+      * when IO is finished modify the PTE for this page to show that it is now
         valid
       * restart the process at the faulting instruction
 
@@ -304,7 +305,7 @@ Above process  makes the fault invisible to the process, but:
     instruction; though __locality of reference__ tends to make this infrequent
 
 Scheme described above is pure demand paging: don't bring in pages until needed
-so get lots of page faults and I/O when process begins; hence many real systems
+so get lots of page faults and IO when process begins; hence many real systems
 explicitly load some core parts of the process first.
 
 
@@ -520,8 +521,8 @@ A certain fraction of physical memory is reserved per-process and for core OS
 code and data. Need an allocation policy to determine how to distribute the
 remaining frames. Objectives:
   * Fairness (or proportional fairness)?
-      * E.g. divide _m_ frames between _n_ processes as _m/n_, remainder in free
-        pool
+      * E.g. divide $m$ frames between $n$ processes as $m/n$, remainder in
+        free pool
       * E.g. divide frames in proportion to size of process (i.e. number of
         pages used)
   * Minimize system-wide page-fault rate?
@@ -588,7 +589,7 @@ help.
 
 ## Locality of Reference
 
-<p class="right" style="width:200%">
+<p class="right" width="150%">
   <img src="missadr2.png"/>
 </p>
 
@@ -623,21 +624,21 @@ phase:
 + sample page reference bits every e.g. 10ms
 + if a page is "in use", say it's in the working set
 + sum working set sizes to get total demand D
-+ if D > m we are in  danger of thrashing
++ if $D > m$ we are in danger of thrashing
 + In general, a working set can be used as a scheme to determine allocation for
   each process.
 
 
 ## Calculation of Working Set
 
-+ Define Hackers size ∆ of most recent page refs
++ Define window size $\Delta$ of most recent page references
 + If a page is "in use" it is in the working set
 + Gives an approximation to locality of program
-+ Given the size of the working set for each process WSSi, can compute total
-  frame demand D
-+ If D > m we are in danger of thrashing -- suspend a process
++ Given the size of the working set for each process $WSS_i$, can compute total
+  frame demand $D$
++ If $D > m$ we are in danger of thrashing -- suspend a process
 
-This optimises CPU util but has the need to compute WSS (moving window across
+This optimises CPU util but has the need to compute $WSS$ (moving window across
 stream). Can approximate with periodic timer and some page reference script.
 After some number of intervals (i.e., of bits of state) consider pages with
 count < 0 to be in WS.
@@ -652,7 +653,7 @@ count < 0 to be in WS.
 
 + When process is started can pre-page by adding its frames to free list
 
-+ Increases I/O cost: How do we select a page size (given no hardware
++ Increases IO cost: How do we select a page size (given no hardware
   constraints)?
 
 
@@ -672,7 +673,7 @@ locality more accurately. Page faults remain costly because CPU and memory much
 much faster than disk.
 
 
-## Pge Sizes
+## Page Sizes
 
 Introduce second level cache? [and so on?] Today many processors (e.g. alpha,
 x86, ARM) have multiple page sizes: tricky for O/S to use ... benefits for TLB
@@ -680,4 +681,4 @@ x86, ARM) have multiple page sizes: tricky for O/S to use ... benefits for TLB
 
 * Not so many options for MPTs; but recall GPTs and CPTs.
 
-* Partial subblock TLBs are what are really required.
+* Partial sub-block TLBs are what are really required.

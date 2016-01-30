@@ -60,8 +60,7 @@ splits devices into four classes
 
 __Block devices__ (e.g. disk drives, CD)
   * Commands include `read`, `write`, `seek`
-  * Can have __raw__ access or via (e.g.) file-system ("cooked") or
-    memory-mapped
+  * Can have __raw__ access or via (e.g.) filesystem ("cooked") or memory-mapped
 
 __Character devices__ (e.g. keyboards, mice, serial):
   * Commands include `get`, `put`
@@ -145,7 +144,7 @@ mismatch between CPU and device speeds:
 
 Split the implementation into two parts:
   * At the bottom, the __interrupt handler__
-  * At the top, _N_ __interrupt service routines__ (ISR; per-device)
+  * At the top, $N$ __interrupt service routines__ (ISR; per-device)
 
 Processor-dependent interrupt handler may:
   * save more registers and establish a language environment
@@ -218,8 +217,8 @@ OS assigns a single buffer to the user request:
 
 A crude performance comparison between  no buffering and single buffering:
   * Let _t_ be time to input block and _c_ be computation time between blocks
-  * Without  buffering, execution time between blocks is _t + c_
-  * With single buffering, time is _`max`(c, t) + m_ where _m_ is the time to
+  * Without  buffering, execution time between blocks is $t + c$
+  * With single buffering, time is $\max(c, t) + m$ where $m$ is the time to
     move data from buffer to user memory
   * For a terminal: is the buffer a line or a char? depends on user response
     required
@@ -228,9 +227,9 @@ A crude performance comparison between  no buffering and single buffering:
 ## Double Buffering
 
   * Often used in video rendering
-  * Rough performance comparison: takes _`max`(c, t)_ thus
-      * possible to keep device at full speed if _c < t_
-      * while if _c > t_, process will not have to wait for IO
+  * Rough performance comparison: takes $\max(c, t)$ thus
+      * possible to keep device at full speed if $c < t$
+      * while if $c > t$, process will not have to wait for IO
   * Prevents need to suspend user process between IO operations
   * ...also explains why two buffers is better than one buffer, twice as big
   * Need to manage buffers and processes to ensure process doesn't start

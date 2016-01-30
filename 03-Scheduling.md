@@ -33,7 +33,7 @@
 
 + __Job Queue__: batch processes awaiting admission.
 + __Ready Queue__: processes in main memory, ready and waiting to execute.
-+ __Wait Queue(s)__: set of processes waiting for an I/O device (or for other
++ __Wait Queue(s)__: set of processes waiting for an IO device (or for other
   processes)
     + __Job__ scheduler selects processes to put onto the ready queue.
     + __CPU__ scheduler selects process to execute next and allocates CPU.
@@ -73,7 +73,7 @@ Otherwise it is _preemptive_.
     - malicious or buggy process can refuse to yield
 
 Typically includes an _explicit_ `yield` system call or similar, plus _implicit_
-yields e.g., performing I/O, waiting.
+yields e.g., performing IO, waiting.
 
 Examples: MS-DOS, Windows 3.11
 
@@ -157,7 +157,7 @@ _Maximise the fraction of the time the CPU is actively being used_.
 
 Keep the (expensive?) machine as busy as possible.
 
-But may penalise processes that do a lot of I/O as they appear to result in the
+But may penalise processes that do a lot of IO as they appear to result in the
 CPU not being used.
 
 
@@ -184,7 +184,7 @@ _Minimise the amount of time a process has been waiting in the Ready queue._
 
 Ensures an interactive system remains as responsive as possible.
 
-But may penalise I/O heavy processes that spend a long time in the Wait queue.
+But may penalise IO heavy processes that spend a long time in the Wait queue.
 
 
 ## Response time
@@ -212,20 +212,24 @@ E.g. given the following demand:
 
 | Process | Burst Time |
 | ------- | ---------- |
-| P1      |         25 |
-| P2      |          4 |
-| P3      |          7 |
+| $P_1$   | $25$       |
+| $P_2$   | $4$        |
+| $P_3$   | $7$        |
 
 
 ## Example: FCFS
 
 Consider the average waiting time under different arrival orders
 
-__P1, P2, P3__: Waiting time P1=0, P2=25, P3=29. Average waiting time: (0 +
-25 + 29)/3 = 18
+__$P_1$, $P_2$, $P_3$__:
 
-__P3, P2, P1__: Waiting time P1=11, P2=7, P3=0. Average waiting time: (11 +
-7 + 0)/3 = 6
+  * Waiting time $P_1=0$, $P_2=25$, $P_3=29$.
+  * Average waiting time: $\frac{(0 + 25 + 29)}{3} = 18$
+
+__$P_3$, $P_2$, $P_1$__:
+
+  * Waiting time $P_1=11$, $P_2=7$, $P_3=0$.
+  * Average waiting time: $\frac{(11 + 7 + 0)}{3} = 6$
 
 Arriving in reverse order is _three times as good_!
 + The first case is poor due to the _convoy effect_: later processes are held up
@@ -247,13 +251,14 @@ Intuition from FCFS leads us to _shortest job first_ (SJF) scheduling.
 ## Example: SJF
 
 | Process | Arrival Time | Burst Time |
-| ------- |   ---------- | ---------- |
-| P1      |            0 |          7 |
-| P2      |            2 |          4 |
-| P3      |            4 |          1 |
-| P4      |            5 |          4 |
+| ------- | ----------   | ---------- |
+| $P_1$   | $0$          | $7$        |
+| $P_2$   | $2$          | $4$        |
+| $P_3$   | $4$          | $1$        |
+| $P_4$   | $5$          | $4$        |
 
-Waiting time for P1=0, P2=6, P3=3, P4=7. Average waiting time: (0+6+3+7)/4 = 4
+Waiting time for $P_1=0$, $P_2=6$, $P_3=3$, $P_4=7$. Average waiting time:
+$\frac{(0+6+3+7)}{4} = 4$
 
 SJF is optimal with respect to average waiting time:
   * It minimises average waiting time for a given set of processes
@@ -272,15 +277,15 @@ executing process.
 As before:
 
 | Process | Arrival Time | Burst Time |
-| ------- |   ---------- | ---------- |
-| P1      |            0 |          7 |
-| P2      |            2 |          4 |
-| P3      |            4 |          1 |
-| P4      |            5 |          4 |
+| ------- | ----------   | ---------- |
+| $P_1$   | $0$          | $7$        |
+| $P_2$   | $2$          | $4$        |
+| $P_3$   | $4$          | $1$        |
+| $P_4$   | $5$          | $4$        |
 
-Waiting time for P1=9, P2=1, P3=0, P4=2.
+Waiting time for $P_1=9$, $P_2=1$, $P_3=0$, $P_4=2$.
 
-Average waiting time: (9+1+0+2)/4 = 3
+Average waiting time: $\frac{(9+1+0+2)}{4} = 3$.
 
 
 ## Example: SRTF
@@ -300,30 +305,28 @@ necessarily -- why?
 ## Predicting Burst Lengths
 
 + For both SJF and SRTF require the next "burst length" for each process
-  $\implies$ need to estimate it.
+  means we must estimate it.
 + Can be done by using the length of previous CPU bursts, using exponential
   averaging:
 
   1. $t_n$ = actual length of $n^{th}$ CPU burst.
   2. $\tau_{n+1}$ = predicted value for next CPU burst.
   3. For $\alpha, 0 \leq \alpha \leq 1$ define:
-     \[\tau_{n+1} = \alpha t_n + (1-\alpha) \tau_n \]
+     $$\tau_{n+1} = \alpha t_n + (1-\alpha) \tau_n $$
 
 
 ## Predicting Burst Lengths
 
 + If we expand the formula we get:
 
-\[ \tau_{n+1} = \alpha t_n + \ldots
-   + (1-\alpha)^{j}\alpha t_{n-j} + \ldots
-   + (1-\alpha)^{n+1}\tau_{0} \]
+$$ \tau_{n+1} = \alpha t_n + \ldots + (1-\alpha)^{j}\alpha t_{n-j} + \ldots + (1-\alpha)^{n+1}\tau_{0} $$
 
 where $\tau_{0}$ is some constant.
 
 
 ## Predicting Burst Lengths
 
-+ Choose value of $\alpha$ according to our belief about the system, e.g.\ if we
++ Choose value of $\alpha$ according to our belief about the system, e.g., if we
   believe history irrelevant, choose $\alpha \approx 1$ and then get $\tau_{n+1}
   \approx t_n $.
 + In general an exponential averaging scheme is a good predictor if the variance
@@ -353,15 +356,15 @@ A preemptive scheduling scheme for time-sharing systems.
 Round robin has some nice properties:
 
 + Fair: given n processes in the ready queue and time quantum q, each process
-  gets 1/nth of the CPU.
-+ Live: no process waits more than (n − 1)q time units before receiving a CPU
+  gets $1/n^{th}$ of the CPU.
++ Live: no process waits more than $(n - 1)q$ time units before receiving a CPU
   allocation.
 + Typically get higher average turnaround time than SRTF, but better average
   response time.
 
-But tricky to  choose the correct size quantum, q:
-+ q too large -> FCFS/FIFO
-+ q too small -> context switch overhead too high.
+But tricky to  choose the correct size quantum, $q$:
++ $q$ too large -> FCFS/FIFO
++ $q$ too small -> context switch overhead too high.
 
 
 ## Priority Scheduling
@@ -380,7 +383,7 @@ Simplest form might be just system vs user tasks
 
 ## Priority Scheduling
 
-+ Then allocate CPU to the highest priority process: – "highest priority"
++ Then allocate CPU to the highest priority process: "highest priority"
   typically means smallest integer.
   + get preemptive and non-preemptive variants.
   + e.g. SJF is a priority scheduling algorithm where priority is the predicted
@@ -417,17 +420,18 @@ Prevent the starvation problem: use same scheduling algorithm, but allow
 priorities to change over time.
 
 + Processes have a (static) base priority and a dynamic effective priority.
-    + If process starved for k seconds, increment effective priority.
+    + If process starved for $k$ seconds, increment effective priority.
     + Once process runs, reset effective priority.
 
 
 ## Example: Computed Priority
 
 + First used in Dijkstra's THE
-    + timeslots: ...,t,t+1,...
-    + in each time slot t, measure the CPU usage of process j: uj
-    + priority for process j in slot t + 1: pjt+1 = f(ujt,pjt,ujt−1,pjt−1,...)
-    + e.g. pjt+1 =pjt/2+kujt
-    + penalises CPU bound but supports I/O bound
+    + timeslots: $...,t,t+1,...$
+    + in each time slot $t$, measure the CPU usage of process $j: u^j$
+    + priority for process $j$ in slot $t + 1$: 
+      `$$p^j_{t+1} = f(u^j_t, p^j_t, u^j_{t-1}, p^j_{t-1}, ...)$$`
+    + e.g. $p^j_{t+1} = \frac{p^j_t}{2} + ku^j_t$
+    + penalises CPU bound but supports IO bound
 
 + Once considered impractical but now such computation considered acceptable

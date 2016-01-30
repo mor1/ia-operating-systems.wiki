@@ -154,7 +154,7 @@ NT/2K/XP
 ## Blocking
 
 + In general a process blocks on an event, e.g.
-    + an I/O device completes an operation,
+    + an IO device completes an operation,
     + another process sends a message
 + Assume OS provides some kind of general-purpose blocking primitive, e.g.
   `await()`.
@@ -170,9 +170,9 @@ NT/2K/XP
 
 ## CPU IO Burst Cycle
 
-+ Process execution consists of a cycle of CPU execution and I/O wait.
++ Process execution consists of a cycle of CPU execution and IO wait.
 + Processes can be described as either:
-    1. I/O-bound: spends more time doing I/O that than computation; has many
+    1. IO-bound: spends more time doing IO that than computation; has many
        short CPU bursts.
     2. CPU-bound: spends more time doing computations; has few very long CPU
        bursts.

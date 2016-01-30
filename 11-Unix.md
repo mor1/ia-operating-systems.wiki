@@ -1,20 +1,20 @@
-# [11] Case Studies: Unix
+# [11] Case Study: Unix
 
 
 ## Outline
 
 + Introduction
-+ Design Features
++ Design Principles
     + Structural, Files, Directory Hierarchy
 + Filesystem
     + Files, Directories, Links, On-Disk Structures
-    + Mounting File-Systems, In-Memory Tables, Consistency
+    + Mounting Filesystems, In-Memory Tables, Consistency
 + IO
     + Implementation, The Buffer Cache
 + Processes
     + Unix Process Dynamics, Start of Day, Scheduling and States
 + The Shell
-    + Examples, Standard I/O
+    + Examples, Standard IO
 + IPC
     + Pipes, Signals
 + Summary
@@ -95,7 +95,7 @@ You're not expected to memorise this.
 
 ----
 
-# Design Features
+# Design Principles
 
 
 ## Design Features
@@ -255,7 +255,7 @@ A disk consists of a boot block followed by one or more partitions. Very old
 disks would have just a single partition. Nowadays have a __boot block__
 containing a partition table allowing OS to determine where the filesystems are.
 
-Figure shows two completely independent file-systems; this is not replication
+Figure shows two completely independent filesystems; this is not replication
 for redundancy. Also note inode table >> than superblock; data blocks >> than
 inode table.
 
@@ -263,12 +263,12 @@ inode table.
 ## On-Disk Structures
 
 A partition is just a contiguous range of _N_ fixed-size blocks of size _k_ for
-some _N_ and _k_, and a Unix file-system resides within a partition.
+some _N_ and _k_, and a Unix filesystem resides within a partition.
 
 Common block sizes: 512 bytes, 1K, 2K, 4K, 8K.
 
 Superblock contains info such as:
-  * number of blocks and free blocks in file-system
+  * number of blocks and free blocks in filesystem
   * start of the free-block and free-inode list
   * various bookkeeping information.
 
@@ -276,21 +276,21 @@ Free blocks and inodes intermingle with allocated ones.
 
 On-disk have a chain of tables (with head in superblock) for each of these.
 Unfortunately this leaves superblock and inode-table vulnerable to head crashes
-so we must replicate in practice. In fact, now a wide range of Unix file-systems
+so we must replicate in practice. In fact, now a wide range of Unix filesystems
 that are completely different; e.g., log-structure
 
 
-## Mounting File-Systems
+## Mounting Filesystems
 
 <p class="right">
   <img src="mount.png" />
 </o>
 
-Entire file-systems can be mounted on an existing directory in an already mounted filesystem.
+Entire filesystems can be mounted on an existing directory in an already mounted filesystem.
 
-At very start, only `/` exists so must mount a root file-system.
+At very start, only `/` exists so must mount a root filesystem.
 
-Subsequently can mount other file-systems, e.g. `mount("/dev/hda2", "/home",
+Subsequently can mount other filesystems, e.g. `mount("/dev/hda2", "/home",
 options)`
 
 Provides a unified name-space: e.g. access `/home/mort/` directly. (contrast
@@ -345,19 +345,19 @@ Procedure is:
   * Decrement reference count on inode.
   * if now zero:free data blocks and free inode.
 
-If crash: must check entire file-system for any block unreferenced and any block
+If crash: must check entire filesystem for any block unreferenced and any block
 double referenced.
 
 Crash detected as OS knows if crashed because root fs not unmounted cleanly.
 
 
-## Unix File-System: Summary
+## Unix Filesystem: Summary
 
   * Files are unstructured byte streams.
   * Everything is a file: "normal" files, directories, symbolic links, special
     files.
   * Hierarchy built from root (`/`)
-  * Unified name-space (multiple file-systems may be mounted on any leaf
+  * Unified name-space (multiple filesystems may be mounted on any leaf
     directory).
   * Low-level implementation based around inodes.
   * Disk contains list of inodes (along with, of course, actual data blocks).
@@ -377,9 +377,9 @@ Crash detected as OS knows if crashed because root fs not unmounted cleanly.
 
   * Everything accessed via the file system.
   * Two broad categories: block and character; ignoring low-level gore:
-      * Character I/O low rate but complex-- most functionality is in the
+      * Character IO low rate but complex-- most functionality is in the
         "cooked" interface
-      * Block I/O simpler but performance matters-- emphasis on the buffer cache
+      * Block IO simpler but performance matters-- emphasis on the buffer cache
 
 <p class="center">
   <img src="unix_io.png" />
@@ -449,7 +449,7 @@ terribly efficient
 ## Start of Day
 
 Kernel (`/vmunix`) loaded from disk (how-- where's the filesystem?) and
-execution starts. Mounts root file-system. Process 1 (`/etc/init`) starts
+execution starts. Mounts root filesystem. Process 1 (`/etc/init`) starts
 hand-crafted.
 
 `init` reads file `/etc/inittab` and for each entry:
@@ -466,18 +466,24 @@ it against `/etc/passwd.`; if ok, sets uid & gid, and `execve()`’s shell.
 Patriarch init resurrects `/etc/tty` on exit.
 
 
-## Unix Process Scheduling
+## Unix Process Scheduling (I)
 
   * Priorities 0-127; user processes >= PUSER = 50. Round robin within
-    priorities, quantum 100ms. Priorities are based on usage and `nice`, i.e.
-      * Pj(i) = Basej + (1/4)CPUj(i-1) + 2 x nicej
+    priorities, quantum 100ms.
+  * Priorities are based on usage and `nice`, i.e.
+      `$$ P_j(i) = Base_j + \frac{CPU_j(i-1)}{4} + 2 \times nice_j $$`
     gives the priority of process _j_ at the beginning of interval _i_ where:
-      * CPUj(i) = (2 x loadj) / ((2 x loadj) + 1) x CPUj(i-1) + nicej
-    and _nicej_ is a (partially) user controllable adjustment parameter in the
-    range _[-20, 20]_
-  * loadj is the sampled average length of the run queue in which process _j_
+      `$$ CPU_j(i) = \frac{2 \times load_j}{(2 \times load_j) + 1}
+    CPU_j(i-1) + nice_j $$`
+    and $nice_j$ is a (partially) user controllable adjustment parameter in the
+    range $[-20, 20]$
+  * $load_j$ is the sampled average length of the run queue in which process $j$
     resides, over the last minute of operation
-  * so if e.g. load is 1 this means that roughly 90% of 1s CPU usage is
+
+
+## Unix Process Scheduling (II)
+
+  * Thus if e.g. load is 1 this means that roughly 90% of 1s CPU usage is
     "forgotten" within 5s.
   * Base priority divides processes into bands; CPU and nice components prevent
     processes moving out of their bands. The bands are
@@ -602,7 +608,7 @@ Consider: `ls >temp.txt; wc <temp.txt >results`
 </p>
 
 One of the basic Unix IPC schemes, logically consisting of a pair of fds, e.g.
-`reply = pipe( int fds[2`] )
+`reply = pipe( int fds[2] )`
 
 Concept of "full" and "empty" pipes.
 
@@ -625,7 +631,7 @@ Essentially just a single (small) number, e.g.,
 Unix allows processes to catch signals, e.g., Job control:
   * `SIGTTIN`, `SIGTTOU` sent to bg processes
   * `SIGCONT` turns bg to fg, `SIGSTOP` does the reverse.
-  * Cannot catch SIGKILL (hence kill -9)
+  * Cannot catch SIGKILL (hence `kill -9`)
 
 Signals can also be used for timers, window resize, process tracing, ...
 
@@ -645,7 +651,7 @@ Signals can also be used for timers, window resize, process tracing, ...
         filesystems
   * heavy-weight processes
   * IPC: pipes & signals
-  * I/O: block and character
+  * IO: block and character
   * dynamic priority scheduling
       * base priority level for all processes
       * priority is lowered if process gets to run

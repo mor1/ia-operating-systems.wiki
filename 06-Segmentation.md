@@ -92,15 +92,15 @@ Maintain a __Segment Table__ for each process:
 
 ## Implementing Segments: Algorithm
 
-1. Program presents address (`s`, `d`).
-2. If `s` >= `STLR` then give up
-2. Obtain table entry at reference `s+STBR`, a tuple of form (`bs`, `ls`)
-3. If 0 <= `d` < `ls` then this is a valid address at location (`bs`, `d`), else
+1. Program presents address $(s, d)$.
+2. If $s \geq STLR$ then give up
+2. Obtain table entry at reference $s+STBR$, a tuple of form $(b_s, l_s)$
+3. If $0 \leq d < l_s$ then this is a valid address at location $(b_s, d)$, else
    fault
 
 ----
 
-* The two operations `bs,d` and 0 <= `d` < `ls` can be done simultaneously to
+* The two operations $b_s,d$ and $0 \leq d < ls$ can be done simultaneously to
   save time
 * Still requires 2 memory references per lookup though, so care needed
 * E.g., Use a set of associative registers to hold most recently used ST entries
@@ -187,7 +187,7 @@ Tradeoff between compaction/delay depends on average segment size
 
 ----
 
-# Segmentation vs. Paging
+# Segmentation vs Paging
 
 
 ## Segmentation versus Paging
@@ -210,12 +210,12 @@ Tradeoff between compaction/delay depends on average segment size
 ## Combining Segmentation and Paging
 
 1. __Paged segments__, used in Multics, OS/2
-   + Divide each segment _si_ into _k = `ceil`(li/2^n)_ pages, where _li_ is the
-     limit (length) of the segment.
+   + Divide each segment `$s_i$` into `$k = \lceil{(l_i/2^n)}\rceil$` pages,
+     where $l_i$ is the limit (length) of the segment.
    + Provision one page table per segment.
    + Unfortunately: high hardware cost and complexity; not very portable
 2. __Software segments__, used in most modern OSs
-   + Consider pages [_m_,...,_m+l_] to be a segment.
+   + Consider pages $[m,...,m+l]$ to be a segment.
    + OS must ensure protection and sharing kept consistent over region.
    + Unfortunately, leads to a loss of granularity.
    + However, it is relatively simple and portable

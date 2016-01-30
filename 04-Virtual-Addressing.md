@@ -28,7 +28,7 @@
     + static data (in program), and
     + dynamic data (heap and stack).
 + In addition, operating system itself needs memory for instructions and data.
-    + must share memory between OS and k processes.
+    + must share memory between OS and $k$ processes.
 
 
 ### 1. Relocation
@@ -146,8 +146,8 @@ yes address address fault
 1. Relocation register holds the value of the base address owned by the process.
 2. Relocation register contents are added to each memory address before it is
    sent to memory.
-3. e.g. DOS on 80x86 -- 4 relocation registers, logical address is a tuple _(s,
-   o)_.
+3. e.g. DOS on 80x86 -- 4 relocation registers, logical address is a tuple $(s,
+   o)$.
     + NB: process never sees physical address -- simply manipulates logical
       addresses.
 5. OS has privilege to update relocation register.
@@ -188,7 +188,7 @@ Note:
     queues.
   * associate jobs to a job queue according to size.
   * swap job back to disk when:
-      * blocked on I/O (assuming I/O is slower than the backing store).
+      * blocked on IO (assuming IO is slower than the backing store).
       * time sliced: larger the job, larger the time slice
   * run job from another queue while swapping jobs
       * e.g. IBM OS/360 MVT, ICL System 4
@@ -210,8 +210,8 @@ MVT):
 ----
 
 1. first and best fit perform better statistically both in time and space
-   utilisation -- typically for N allocated blocks have another 0.5N in wasted
-   space using first fit.
+   utilisation -- typically for $N$ allocated blocks have another $0.5N$ in
+   wasted space using first fit.
 2. which is better depends on pattern of process swapping
 3. can use buddy system to make allocation faster.
 3. When process terminates its memory returns onto the free list, coalescing
@@ -223,13 +223,13 @@ MVT):
 Consider a machine with total of 2560K memory, and an OS requiring 400kB
 + The following jobs are in the queue:
 
-| Process | Memory | Time |
-| ------- | ------ | ---- |
-| P1      | 600K   |   10 |
-| P2      | 1000K  |    5 |
-| P3      | 300K   |   20 |
-| P4      | 700K   |    8 |
-| P5      | 500K   |   15 |
+| Process | Memory  | Time |
+| ------- | ------  | ---- |
+| $P_1$   | $600K$  | $10$ |
+| $P_2$   | $1000K$ | $5$  |
+| $P_3$   | $300K$  | $20$ |
+| $P_4$   | $700K$  | $8$  |
+| $P_5$   | $500K$  | $15$ |
 
 
 ## External Fragmentation
