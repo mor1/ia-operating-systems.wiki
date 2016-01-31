@@ -16,13 +16,20 @@
     + Combination
 + Summary
 + Extras
-    + Dynamic Linking
-    + Dynamic Loading
+    + Dynamic Linking & Loading
 
 
 ----
 
 # Segmentation
+
++ __Segmentation__
+    + __An Alternative to Paging__
++ Implementing Segments
++ Protection and Sharing
++ Segmentation vs Paging
++ Summary
++ Extras
 
 
 ## An Alternative to Paging
@@ -59,6 +66,15 @@ invisibly.
 ----
 
 # Implementing Segments
+
++ Segmentation
++ __Implementing Segments__
+    + __Segment Table__
+    + __Lookup Algorithm__
++ Protection and Sharing
++ Segmentation vs Paging
++ Summary
++ Extras
 
 
 ## Implementing Segments
@@ -110,6 +126,15 @@ Maintain a __Segment Table__ for each process:
 ----
 
 # Protection and Sharing
+
++ Segmentation
++ Implementing Segments
++ __Protection and Sharing__
+    + __Sharing Subtleties__
+    + __External Fragmentation__
++ Segmentation vs Paging
++ Summary
++ Extras
 
 
 ## Protection
@@ -189,6 +214,15 @@ Tradeoff between compaction/delay depends on average segment size
 
 # Segmentation vs Paging
 
++ Segmentation
++ Implementing Segments
++ Protection and Sharing
++ __Segmentation vs Paging__
+    + __Comparison__
+    + __Combination__
++ Summary
++ Extras
+
 
 ## Segmentation versus Paging
 
@@ -226,6 +260,16 @@ segmentation hardware
 
 
 ----
+
+# Summary
+
++ Segmentation
++ Implementing Segments
++ Protection and Sharing
++ Segmentation vs Paging
++ __Summary__
++ Extras
+
 
 ## Summary: Virtual Addressing
 
@@ -281,6 +325,14 @@ segmentation hardware
 ----
 
 # Extras
+
++ Segmentation
++ Implementing Segments
++ Protection and Sharing
++ Segmentation vs Paging
++ Summary
++ __Extras__
+    + __Dynamic Linking & Loading__
 
 
 ## Dynamic Linking

@@ -3,14 +3,14 @@
 
 ## Outline
 
-+ Concept
++ Process Concept
     + Relationship to a program
     + What is a process?
-+ Lifecycle
++ Process Lifecycle
     + Creation
     + Termination
     + Blocking
-+ Management
++ Process Management
     + Process Control Blocks
     + Context Switching
     + Threads
@@ -19,6 +19,12 @@
 ----
 
 # Process Concepts
+
++ Process Concept
+    + Relationship to a program
+    + What is a process?
++ Process Lifecycle
++ Process Management
 
 
 ## What is a process?
@@ -60,6 +66,13 @@ On a batch system, might refer to _jobs_ instead of processes.
 ----
 
 # Process Lifecycle
+
++ Process Concept
++ Process Lifecycle
+    + Creation
+    + Termination
+    + Blocking
++ Process Management
 
 
 ## Process Creation
@@ -193,6 +206,13 @@ We need multiprogramming to obtain decent overall CPU utilisation.
 ----
 
 # Process Management
+
++ Process Concept
++ Process Lifecycle
++ Process Management
+    + Process Control Blocks
+    + Context Switching
+    + Threads
 
 
 ## Process Control Block

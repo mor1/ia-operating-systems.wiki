@@ -7,15 +7,15 @@
     + Queues
     + Non-preemptive vs Preemptive
     + Idling
-+ Criteria
++ Scheduling Criteria
     + Utilisation
     + Throughput
-    + Turnaround, Waiting, Response times
-+ Algorithms
+    + Turnaround, Waiting, Response Times
++ Scheduling Algorithms
     + First-Come First-Served
     + Shortest Job First
     + Shortest Response Time First
-    + Predicting burst length
+    + Predicting Burst Length
     + Round Robin
     + Static vs Dynamic Priority
 
@@ -23,6 +23,13 @@
 ----
 
 # Scheduling Concepts
+
++ __Scheduling Concepts__
+    + __Queues__
+    + __Non-preemptive vs Preemptive__
+    + __Idling__
++ Scheduling Criteria
++ Scheduling Algorithms
 
 
 ## Queues
@@ -139,6 +146,13 @@ Three options:
 
 # Scheduling Criteria
 
++ Scheduling Concepts
++ __Scheduling Criteria__
+    + __Utilisation__
+    + __Throughput__
+    + __Turnaround, Waiting, Response Times__
++ Scheduling Algorithms
+
 
 ## Scheduling Criteria
 
@@ -201,6 +215,16 @@ But may penalise longer running sessions under heavy load.
 ----
 
 # Scheduling Algorithms
+
++ Scheduling Concepts
++ Scheduling Criteria
++ __Scheduling Algorithms__
+    + __First-Come First-Served__
+    + __Shortest Job First__
+    + __Shortest Response Time First__
+    + __Predicting Burst Length__
+    + __Round Robin__
+    + __Static vs Dynamic Priority__
 
 
 ## First-Come First-Served (FCFS)

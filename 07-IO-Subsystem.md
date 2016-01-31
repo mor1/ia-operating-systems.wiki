@@ -3,24 +3,31 @@
 
 ## Outline
 
-  * Input/Output
-      * Hardware
-      * Device Classes
-      * OS Interfaces
-  * Performing IO
-      * Polled Mode
-      * Interrupt Driven
-      * Blocking vs Non-blocking
-  * Handling IO
-      * Buffering & Strategies
-      * Other Issues
-      * Kernel Data Structures
-      * Performance
+* Input/Output
+    * Hardware
+    * Device Classes
+    * OS Interfaces
+* Performing IO
+    * Polled Mode
+    * Interrupt Driven
+    * Blocking vs Non-blocking
+* Handling IO
+    * Buffering & Strategies
+    * Other Issues
+    * Kernel Data Structures
+    * Performance
 
 
 ----
 
 # Input/Output
+
+* __Input/Output__
+    * __Hardware__
+    * __Device Classes__
+    * __OS Interfaces__
+* Performing IO
+* Handling IO
 
 
 ## IO Hardware
@@ -98,6 +105,13 @@ Virtual devices then implemented:
 ----
 
 # Performing IO
+
+* Input/Output
+* __Performing IO__
+    * __Polled Mode__
+    * __Interrupt Driven__
+    * __Blocking vs Non-blocking__
+* Handling IO
 
 
 ## Polled Mode
@@ -182,6 +196,14 @@ behaviour:
 ----
 
 # Handling IO
+
+* Input/Output
+* Performing IO
+* __Handling IO__
+    * __Buffering & Strategies__
+    * __Other Issues__
+    * __Kernel Data Structures__
+    * __Performance__
 
 
 ## IO Buffering

@@ -14,12 +14,19 @@
 + Files
     + Operations
     + Implementation
-+ Other Issues
+    + Access Control, Existence Control, Concurrency Control
 
 
 ----
 
 # File Concepts
+
++ __File Concepts__
+    + __Filesystems__
+    + __Naming Files__
+    + __File Metadata__
++ Directories
++ Files
 
 
 ## Filesystem
@@ -106,6 +113,13 @@ of other attributes or __metadata__, e.g.
 
 # Directories
 
++ File Concepts
++ __Directories__
+    + __Name Space Requirements__
+    + __Structure__
+    + __Implementation__
++ Files
+
 
 ## Requirements
 
@@ -190,6 +204,13 @@ Directories are non-volatile so store as "files" on disk, each with own SFID.
 
 # Files
 
++ File Concepts
++ Directories
++ __Files__
+    + __Operations__
+    + __Implementation__
+    + __Access Control, Existence Control, Concurrency Control__
+
 
 ## Operations
 
@@ -235,7 +256,8 @@ File owner/creator should be able to control what can be done, by whom.
   * Former to do with lookup process -- can't look it up, can't open it
   * Assuming a DAG structure, do we use the presented or the absolute path
 
-Access control normally a function of directory service so checks done at file open time
+Access control normally a function of directory service so checks done at file
+open time
   * E.g., read, write, execute, (append?), delete, list, rename
   * More advanced schemes possible (see later)
 

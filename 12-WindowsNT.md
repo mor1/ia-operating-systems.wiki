@@ -23,6 +23,13 @@
 
 # Introduction
 
++ __Introduction__
++ Design Principles
++ Design
++ Objects
++ Filesystems
++ Summary
+
 
 ## Pre-History
 
@@ -77,6 +84,13 @@ support contract and of course cost. Comes in many editions.
 
 # Design Principles
 
++ Introduction
++ __Design Principles__
++ Design
++ Objects
++ Filesystems
++ Summary
+
 
 ## Key Goals
 
@@ -124,6 +138,17 @@ Development of a system which was:
 ----
 
 # Design
+
++ Introduction
++ Design Principles
++ __Design__
+    + __Structural__
+    + __HAL, Kernel__
+    + __Processes and Threads, Scheduling__
+    + __Environmental Subsystems__
++ Objects
++ Filesystems
++ Summary
 
 
 ## Structural Overview
@@ -237,8 +262,8 @@ On Workstation also get quantum stretching:
 
 ## Environmental Subsystems
 
-  * User-mode processes layered over the native NT executive services to enable NT
-to run programs developed for other operating systems.
+  * User-mode processes layered over the native NT executive services to enable
+    NT to run programs developed for other operating systems.
   * NT uses the Win32 subsystem as the main operating environment; Win32 is used
     to start all processes. It also provides all the keyboard, mouse and
     graphical display capabilities.
@@ -254,6 +279,18 @@ to run programs developed for other operating systems.
 
 
 ----
+
+# Objects
+
++ Introduction
++ Design Principles
++ Design
++ __Objects__
+    + __Manager, Namespace__
+    + __Other Managers: Process, VM, Security Reference, IO, Cache__
++ Filesystems
++ Summary
+
 
 ## Objects and Managers
 
@@ -347,7 +384,8 @@ VMM provides processes with services to:
 
 ## Security Reference Manager
 
-NT's object-oriented nature enables a uniform mechanism for runtime access and audit checks
+NT's object-oriented nature enables a uniform mechanism for runtime access and
+audit checks
   * Every time a process opens handle to an object, check that process's
     security token and object's ACL
   * Compare with Unix (filesystem, networking, window system, shared memory,
@@ -418,6 +456,15 @@ filesystem & device drivers are stackable (plug'n'play)
 ----
 
 # Filesystems
+
++ Introduction
++ Design Principles
++ Design
++ Objects
++ __Filesystems__
+    + __FAT16, FAT32, NTFS__
+    + __NTFS: Recovery, Fault Tolerance, Other Features__
++ Summary
 
 
 ## File Systems: FAT16
@@ -561,6 +608,16 @@ __Encryption__
 
 
 ----
+
+# Summary
+
++ Introduction
++ Design Principles
++ Design
++ Objects
++ Filesystems
++ __Summary__
+
 
 ## Summary
 

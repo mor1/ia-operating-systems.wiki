@@ -24,6 +24,15 @@
 
 # Introduction
 
++ __Introduction__
++ Design Principles
++ Filesystem
++ IO
++ Processes
++ The Shell
++ IPC
++ Summary
+
 
 ## History (I)
 
@@ -97,6 +106,16 @@ You're not expected to memorise this.
 
 # Design Principles
 
++ Introduction
++ __Design Principles__
+    + __Structural, Files, Directory Hierarchy__
++ Filesystem
++ IO
++ Processes
++ The Shell
++ IPC
++ Summary
+
 
 ## Design Features
 
@@ -140,6 +159,17 @@ All IO looks like operations on files: in Unix, everything is a file
 ----
 
 # Filesystem
+
++ Introduction
++ Design Principles
++ __Filesystem__
+    + __Files, Directories, Links, On-Disk Structures__
+    + __Mounting Filesystems, In-Memory Tables, Consistency__
++ IO
++ Processes
++ The Shell
++ IPC
++ Summary
 
 
 ## File Abstraction
@@ -372,6 +402,16 @@ Crash detected as OS knows if crashed because root fs not unmounted cleanly.
 
 # IO
 
++ Introduction
++ Design Principles
++ Filesystem
++ __IO__
+    + __Implementation, The Buffer Cache__
++ Processes
++ The Shell
++ IPC
++ Summary
+
 
 ## IO Implementation
 
@@ -409,6 +449,16 @@ On write do same first three, and then update version in cache, not on disk.
 ----
 
 # Processes
+
++ Introduction
++ Design Principles
++ Filesystem
++ IO
++ __Processes__
+    + __Unix Process Dynamics, Start of Day, Scheduling and States__
++ The Shell
++ IPC
++ Summary
 
 
 ## Unix Processes
@@ -517,6 +567,16 @@ states/transitions.
 
 # The Shell
 
++ Introduction
++ Design Principles
++ Filesystem
++ IO
++ Processes
++ __The Shell__
+    + __Examples, Standard IO__
++ IPC
++ Summary
+
 
 ## The Shell
 
@@ -603,6 +663,16 @@ Consider: `ls >temp.txt; wc <temp.txt >results`
 
 # IPC
 
++ Introduction
++ Design Principles
++ Filesystem
++ IO
++ Processes
++ The Shell
++ __IPC__
+    + __Pipes, Signals__
++ Summary
+
 
 ## Pipes
 
@@ -642,6 +712,15 @@ Signals can also be used for timers, window resize, process tracing, ...
 ----
 
 # Summary
+
++ Introduction
++ Design Principles
++ Filesystem
++ IO
++ Processes
++ The Shell
++ IPC
++ __Summary__
 
 
 ## Main Unix Features

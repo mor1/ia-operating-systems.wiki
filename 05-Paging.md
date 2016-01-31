@@ -9,7 +9,7 @@
     * Page Tables
     * Translation Lookaside Buffer (TLB)
     * Protection & Sharing
-*  Virtual Memory
+* Virtual Memory
     * Demand Paging Details
     * Page Replacement
     * Page Replacement Algorithms
@@ -23,6 +23,15 @@
 ----
 
 # Paged Virtual Memory
+
+* __Paged Virtual Memory__
+    * __Concepts__
+    * __Pros and Cons__
+    * __Page Tables__
+    * __Translation Lookaside Buffer (TLB)__
+    * __Protection & Sharing__
+* Virtual Memory
++ Performance
 
 
 ## Paged Virtual Memory
@@ -242,6 +251,13 @@ shared code on this laptop. (Though nowadays, see unikernels!)
 
 # Virtual Memory
 
+* Paged Virtual Memory
+* __Virtual Memory__
+    * __Demand Paging Details__
+    * __Page Replacement__
+    * __Page Replacement Algorithms__
++ Performance
+
 
 ## Virtual Memory (VM)
 
@@ -408,7 +424,7 @@ Problem:
 Also impractical on a standard processor
 
 
-### Approximating LRU
+## Approximating LRU
 
 Many systems have a reference bit in the PTE, initially zeroed by OS, and then
 set by hardware whenever the page is touched. After time has passed, consider
@@ -478,7 +494,7 @@ __Counting Algorithms__: keep a count of the number of references to each page
       * Low count indicates recently brought in
 
 
-### Page Buffering Algorithms
+## Page Buffering Algorithms
 
   * Keep a minimum number of victims in a free pool
   * New page read in before writing out victim, allowing quicker restart of
@@ -500,6 +516,14 @@ denial of service
 ----
 
 # Performance
+
+* Paged Virtual Memory
+* Virtual Memory
++ __Performance__
+    + __Frame Allocation__
+    + __Thrashing__
+    + __Working Set__
+    + __Pre-paging__
 
 
 ## Performance Comparison

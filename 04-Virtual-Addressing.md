@@ -3,10 +3,11 @@
 
 ## Outline
 
-+ Concept
++ Memory Management
+    + Concepts
     + Relocation, Allocation, Protection, Sharing, Logical vs Physical
-      organisation
-+ Address Binding Problem
+      Organisation
++ The Address Binding Problem
     + Relocation
     + Logical vs Physical Addresses
 + Allocation
@@ -18,6 +19,13 @@
 ----
 
 # Memory Management
+
++ __Memory Management__
+    + __Concepts__
+    + __Relocation, Allocation, Protection, Sharing, Logical vs Physical
+      Organisation__
++ The Address Binding Problem
++ Allocation
 
 
 ## Concepts
@@ -85,6 +93,12 @@
 ----
 
 # The Address Binding Problem
+
++ Memory Management
++ __The Address Binding Problem__
+    + __Relocation__
+    + __Logical vs Physical Addresses__
++ Allocation
 
 
 ## The Address Binding Problem
@@ -156,6 +170,13 @@ yes address address fault
 ----
 
 # Allocation
+
++ Memory Management
++ The Address Binding Problem
++ __Allocation__
+    + __Scheduling__
+    + __Fragmentation__
+    + __Compaction__
 
 
 ## Contiguous Allocation
