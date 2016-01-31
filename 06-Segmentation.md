@@ -100,7 +100,7 @@ Maintain a __Segment Table__ for each process:
 
 ----
 
-* The two operations $b_s,d$ and $0 \leq d < ls$ can be done simultaneously to
+* The two operations $b_s,d$ and $0 \leq d < l_s$ can be done simultaneously to
   save time
 * Still requires 2 memory references per lookup though, so care needed
 * E.g., Use a set of associative registers to hold most recently used ST entries

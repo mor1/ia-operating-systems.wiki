@@ -319,7 +319,7 @@ necessarily -- why?
 
 + If we expand the formula we get:
 
-$$ \tau_{n+1} = \alpha t_n + \ldots + (1-\alpha)^{j}\alpha t_{n-j} + \ldots + (1-\alpha)^{n+1}\tau_{0} $$
+`$$ \tau_{n+1} = \alpha t_n + \ldots + (1-\alpha)^{j}\alpha t_{n-j} + \ldots + (1-\alpha)^{n+1}\tau_{0} $$`
 
 where $\tau_{0}$ is some constant.
 

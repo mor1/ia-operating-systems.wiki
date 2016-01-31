@@ -255,8 +255,8 @@ A disk consists of a boot block followed by one or more partitions. Very old
 disks would have just a single partition. Nowadays have a __boot block__
 containing a partition table allowing OS to determine where the filesystems are.
 
-Figure shows two completely independent filesystems; this is not replication
-for redundancy. Also note inode table >> than superblock; data blocks >> than
+Figure shows two completely independent filesystems; this is not replication for
+redundancy. Also note inode table $\gg$ than superblock; data blocks $\gg$ than
 inode table.
 
 
@@ -392,7 +392,7 @@ Basic  idea: keep copy of some parts of disk in memory for speed
 
 On read do:
   * Locate relevant blocks (from inode)
-  * Check if in bu↵er cache.
+  * Check if in buffer cache.
   * If not, read from disk into memory.
   * Return data from buffer cache.
 
@@ -422,9 +422,12 @@ Recall: a process is a program in execution.
 Processes have three segments: text, data and stack. Unix processes are
 heavyweight.
 
-__Text__: holds the machine instructions for the program. __Data__: contains
-variables and their values. __Stack__: used for activation records (i.e. storing
-local variables, parameters, etc).
+__Text__: holds the machine instructions for the program.
+
+__Data__: contains variables and their values.
+
+__Stack__: used for activation records (i.e. storing local variables,
+parameters, etc).
 
 
 ## Unix Process Dynamics
