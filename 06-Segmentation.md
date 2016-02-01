@@ -59,7 +59,7 @@ To access memory, user program specifies _segment + offset_, and the compiler
 (or, as in MULTICS, the OS) translates, in contrast to paging where the user is
 unaware of the memory structure and everything is managed invisibly.
 
-With paging, the user is unaware of memory structure -- everything is  managed
+With paging, the user is unaware of memory structure -- everything is managed
 invisibly.
 
 
@@ -361,3 +361,23 @@ Results in smaller binaries (on-disk and in-memory) and increase flexibility
   * The dynamic loader performs relocation on the fly
   * It is the responsibility of the user to implement loading
   * OS may provide library support to assist user
+
+
+----
+
+# Summary
+
++ Segmentation
+    + An Alternative to Paging
++ Implementing Segments
+    + Segment Table
+    + Lookup Algorithm
++ Protection and Sharing
+    + Sharing Subtleties
+    + External Fragmentation
++ Segmentation vs Paging
+    + Comparison
+    + Combination
++ Summary
++ Extras
+    + Dynamic Linking & Loading

@@ -291,3 +291,20 @@ Note:
     + Some machines used to have hardware support (e.g. CDC Cyber).
   * Also get fragmentation in backing store, but in this case compaction not
     really viable
+
+
+----
+
+# Summary
+
++ Memory Management
+    + Concepts
+    + Relocation, Allocation, Protection, Sharing, Logical vs Physical
+      Organisation
++ The Address Binding Problem
+    + Relocation
+    + Logical vs Physical Addresses
++ Allocation
+    + Scheduling
+    + Fragmentation
+    + Compaction

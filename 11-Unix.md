@@ -741,3 +741,24 @@ Signals can also be used for timers, window resize, process tracing, ...
   * But V7 had inflexible IPC, ine cient memory management, and poor kernel
     concurrency
   * Later versions address these issues.
+
+
+----
+
+# Summary
+
++ Introduction
++ Design Principles
+    + Structural, Files, Directory Hierarchy
++ Filesystem
+    + Files, Directories, Links, On-Disk Structures
+    + Mounting Filesystems, In-Memory Tables, Consistency
++ IO
+    + Implementation, The Buffer Cache
++ Processes
+    + Unix Process Dynamics, Start of Day, Scheduling and States
++ The Shell
+    + Examples, Standard IO
++ IPC
+    + Pipes, Signals
++ Summary

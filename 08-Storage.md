@@ -277,3 +277,21 @@ Need some form of locking to handle simultaneous access
   * Can be mandatory or advisory
   * Locks may be shared or exclusive
   * Granularity may be file or subset
+
+
+----
+
+# Summary
+
++ File Concepts
+    + Filesystems
+    + Naming Files
+    + File Metadata
++ Directories
+    + Name Space Requirements
+    + Structure
+    + Implementation
++ Files
+    + Operations
+    + Implementation
+    + Access Control, Existence Control, Concurrency Control

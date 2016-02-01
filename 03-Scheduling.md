@@ -453,9 +453,30 @@ priorities to change over time.
 + First used in Dijkstra's THE
     + timeslots: $...,t,t+1,...$
     + in each time slot $t$, measure the CPU usage of process $j: u^j$
-    + priority for process $j$ in slot $t + 1$: 
+    + priority for process $j$ in slot $t + 1$:
       `$$p^j_{t+1} = f(u^j_t, p^j_t, u^j_{t-1}, p^j_{t-1}, ...)$$`
     + e.g. $p^j_{t+1} = \frac{p^j_t}{2} + ku^j_t$
     + penalises CPU bound but supports IO bound
 
 + Once considered impractical but now such computation considered acceptable
+
+
+----
+
+# Summary
+
++ Scheduling Concepts
+    + Queues
+    + Non-preemptive vs Preemptive
+    + Idling
++ Scheduling Criteria
+    + Utilisation
+    + Throughput
+    + Turnaround, Waiting, Response Times
++ Scheduling Algorithms
+    + First-Come First-Served
+    + Shortest Job First
+    + Shortest Response Time First
+    + Predicting Burst Length
+    + Round Robin
+    + Static vs Dynamic Priority

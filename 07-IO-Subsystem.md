@@ -314,3 +314,22 @@ Improving performance:
   * Balance CPU, memory, bus and IO performance for highest throughput.
 
 Improving IO performance remains a significant challenge...
+
+
+----
+
+# Summary
+
+* Input/Output
+    * Hardware
+    * Device Classes
+    * OS Interfaces
+* Performing IO
+    * Polled Mode
+    * Interrupt Driven
+    * Blocking vs Non-blocking
+* Handling IO
+    * Buffering & Strategies
+    * Other Issues
+    * Kernel Data Structures
+    * Performance

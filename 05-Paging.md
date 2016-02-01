@@ -706,3 +706,24 @@ x86, ARM) have multiple page sizes: tricky for O/S to use ... benefits for TLB
 * Not so many options for MPTs; but recall GPTs and CPTs.
 
 * Partial sub-block TLBs are what are really required.
+
+
+----
+
+# Summary
+
+* Paged Virtual Memory
+    * Concepts
+    * Pros and Cons
+    * Page Tables
+    * Translation Lookaside Buffer (TLB)
+    * Protection & Sharing
+* Virtual Memory
+    * Demand Paging Details
+    * Page Replacement
+    * Page Replacement Algorithms
++ Performance
+    + Frame Allocation
+    + Thrashing
+    + Working Set
+    + Pre-paging

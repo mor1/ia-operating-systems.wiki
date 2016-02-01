@@ -278,4 +278,21 @@ restores the state of another. If between threads in different processes,
 process state also switches
 
 Threads visible to the OS are __kernel threads__ -- may execute in kernel or
-address user space. 
+address user space.
+
+
+----
+
+# Summary
+
++ Process Concept
+    + Relationship to a program
+    + What is a process?
++ Process Lifecycle
+    + Creation
+    + Termination
+    + Blocking
++ Process Management
+    + Process Control Blocks
+    + Context Switching
+    + Threads

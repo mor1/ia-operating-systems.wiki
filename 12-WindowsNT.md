@@ -637,3 +637,23 @@ Design essentially more advanced than Unix.
       * legacy device drivers (e.g. VXDs)
       * lack of demand for "advanced" features
   * Continues to evolve: Singularity, Drawbridge, Windows 10, ...
+
+
+----
+
+# Summary
+
++ Introduction
++ Design Principles
++ Design
+    + Structural
+    + HAL, Kernel
+    + Processes and Threads, Scheduling
+    + Environmental Subsystems
++ Objects
+    + Manager, Namespace
+    + Other Managers: Process, VM, Security Reference, IO, Cache
++ Filesystems
+    + FAT16, FAT32, NTFS
+    + NTFS: Recovery, Fault Tolerance, Other Features
++ Summary
