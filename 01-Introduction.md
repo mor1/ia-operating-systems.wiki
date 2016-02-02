@@ -4,10 +4,8 @@
 ## Outline
 
   * Course Summary
-      * Recommended Reading
   * Recap
-      * Encodings: Text, Unicode, Numbers, Floating Point
-      * Encodings: Data Structures, Instructions
+      * Encodings: Text, Numbers, Data Structures, Instructions
       * A Model Computer and the Fetch-Execute Cycle
       * Some IO Devices, Buses, Interrupts, DMA
   * Key Concepts
@@ -15,6 +13,7 @@
       * Synchronous & Asynchronous
       * Latency, Bandwidth, Jitter
       * Caching & Buffering
+      * Bottlenecks, 80/20 Rule, Tuning
   * Operating Systems
       * What is and is not an Operating System?
       * Evolution of Operating Systems
@@ -69,8 +68,7 @@
 
   * Course Summary
   * __Recap__
-      * __Encodings: Text, Unicode, Numbers, Floating Point__
-      * __Encodings: Data Structures, Instructions__
+      * __Encodings: Text, Numbers, Data Structures, Instructions__
       * __A Model Computer and the Fetch-Execute Cycle__
       * __Some IO Devices, Buses, Interrupts, DMA__
   * Key Concepts
@@ -447,10 +445,11 @@ To be able to actually use a computer, need an operating system...
       * __Synchronous & Asynchronous__
       * __Latency, Bandwidth, Jitter__
       * __Caching & Buffering__
+      * __Bottlenecks, 80/20 Rule, Tuning__
   * Operating Systems
 
 
-## Layering & Multiplexing
+## Layering
 
 <p class="right" style="width:10%">
   <img src="layering.png" />
@@ -461,17 +460,15 @@ components. Arrange components in a stack, and restrict a component at layer _X_
 from relying on any other component except the one at layer _X-1_ and from
 providing service to any component except the one at layer _X+1_.
 
-&nbsp;
-
-&nbsp;
+## Multiplexing
 
 <p class="left" style="width:40%">
   <img src="500px-Multiplexing_diagram_trimmed.svg.png" />
   <small>
     [Multiplexing diagram](https://commons.wikimedia.org/wiki/File:Multiplexing_diagram.svg#/media/File:Multiplexing_diagram.svg)
     by [The Anome](//commons.wikimedia.org/wiki/User:The_Anome) -- Own work.
-    Licensed under [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0) via
-    [Wikimedia Commons](//commons.wikimedia.org/wiki/)
+    Licensed under [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0)
+    via [Wikimedia Commons](//commons.wikimedia.org/wiki/)
   </small>
 </p>
 
@@ -485,9 +482,12 @@ resource is being consumed by multiple consumers simultaneously.
 Loosely, shared clock (__synchronous__) vs no shared clock (__asynchronous__).
 In networking, an asynchronous receiver needs to figure out for itself when the
 transfer starts and ends while a synchronous receiver has a channel over which
-that's communicated. 
+that's communicated.
 
-In the case of Operating Systems, whether two components operate in lock-step: __synchronous IO__ means the requester waits until the request is fulfilled before proceeding, while with __asynchronous IO__, the requester proceeds and handles later fulfilment of their request.
+In the case of Operating Systems, whether two components operate in lock-step:
+__synchronous IO__ means the requester waits until the request is fulfilled
+before proceeding, while with __asynchronous IO__, the requester proceeds and
+handles later fulfilment of their request.
 
 
 ## Latency, Bandwidth, Jitter
@@ -510,21 +510,38 @@ whether the __distribution__ of values is also of interest.
 
 A common system design problem is to handle __impedance mismatch__ -- a term
 abused from electrical engineering -- where two components are operating at
-different speeds (latencies, bandwidths).
-
-Common approaches are:
+different speeds (latencies, bandwidths). Common approaches are:
 
   * __Caching__, where a small amount of higher-performance storage is used to
-    mask the performance impact of a larger lower-performance component.
-    
+    mask the performance impact of a larger lower-performance component. Relies
+    on __locality__ in time (finite resource) and space (non-zero cost).
+
     E.g., CPU has registers, L1 cache, L2 cache, L3 cache, main memory.
-    
+
   * __Buffering__, where memory of some kind is introduced between two
     components to soak up small, variable imbalances in bandwidth. NB. Doesn't
     help if one component simple, on average, exceeds the other.
-    
+
     E.g., A hard disk will have on-board memory into which the disk hardware
     reads data, from which the OS reads out.
+
+
+## Bottlenecks, Tuning, 80/20 Rule
+
+There is typically one resource that is most constrained in a system -- the
+__bottleneck__.
+
+Performance optimisation and __tuning__ focuses on determining and eliminating
+bottlenecks
+  * But often introduces new ones
+
+A __perfectly balanced system__ has all resources simultaneously bottlenecked
+  * Impossible to actually achieve
+
+Often find that __optimising the common case__ gets most of the benefit anyway
+  * Means that measurement is a prerequisite to performance tuning!
+  * The 80/20 rule -- 80% time spent in 20% code
+  * If you highly optimise a very rare case, it'll make no difference
 
 
 ----
@@ -674,10 +691,8 @@ turn
 # Summary
 
   * Course Summary
-      * Recommended Reading
   * Recap
-      * Encodings: Text, Unicode, Numbers, Floating Point
-      * Encodings: Data Structures, Instructions
+      * Encodings: Text, Numbers, Data Structures, Instructions
       * A Model Computer and the Fetch-Execute Cycle
       * Some IO Devices, Buses, Interrupts, DMA
   * Key Concepts
@@ -685,8 +700,7 @@ turn
       * Synchronous & Asynchronous
       * Latency, Bandwidth, Jitter
       * Caching & Buffering
+      * Bottlenecks, 80/20 Rule, Tuning
   * Operating Systems
       * What is and is not an Operating System?
       * Evolution of Operating Systems
-
-
