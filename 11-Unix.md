@@ -548,7 +548,7 @@ Patriarch init resurrects `/etc/tty` on exit
 </p>
 
 |    |   |                     |    |   |                         |
-| &mdash; | - | ------------------  | &mdash; | - | ----------------------- |
+| -- | - | ------------------  | -- | - | ----------------------- |
 | ru | = | running (user-mode) | rk | = | running (kernel-mode)   |
 | z  | = | zombie              | p  | = | pre-empted              |
 | sl | = | sleeping            | rb | = | runnable                |
@@ -652,7 +652,6 @@ Consider: `ls >temp.txt; wc <temp.txt >results`
 
 
 ----
-
 
 # Summary
 

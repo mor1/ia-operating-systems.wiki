@@ -345,19 +345,14 @@ necessarily &mdash; why?
 
 where $\tau_{0}$ is some constant
 
-
-## Predicting Burst Lengths
-
 + Choose value of $\alpha$ according to our belief about the system, e.g., if we
   believe history irrelevant, choose $\alpha \approx 1$ and then get $\tau_{n+1}
   \approx t_n $
 + In general an exponential averaging scheme is a good predictor if the variance
   is small
-
-Note:
 + Since both $\alpha$ and `$(1 - \alpha)$` are less than or equal to one, each
   successive term has less weight than its predecessor
-+ NB: need some consideration of load, else get (counter-intuitively) increased
++ NB. Need some consideration of load, else get (counter-intuitively) increased
   priorities when increased load
 
 

@@ -281,7 +281,7 @@ Often used in storage systems:
   * If ACLs stored on disk, check is made in software, so use only on low duty
     cycle
   * For higher duty cycle must cache results of check
-  * E.g. Multics: open file is a memory "segment" (see later)-- on first
+  * E.g. Multics: open file is a memory "segment" (see later) &mdash; on first
     reference, causes a fault which raises an interrupt which allows OS to check
     against ACL
 
@@ -340,8 +340,8 @@ Simply want to stop buggy (or malicious) program from doing bad things
 E.g., x86: Rings 0--3, ARM has two modes plus `IRQ`, `Abort` and `FIQ`
 
 Often "nested" (per x86 rings): further inside can do strictly more. Not ideal
--- e.g., stop kernel messing with applications &mdash; but disjoint/overlapping
-permissions hard
+&mdash; e.g., stop kernel messing with applications &mdash; but
+disjoint/overlapping permissions hard
 
 
 ## Kernel-Based Operating Systems
@@ -373,7 +373,7 @@ We've protected "privileged instructions" via dual-mode operation, memory via
 special hardware, and the CPU via use of a timer. But now applications can't do
 much directly and must use OS to do it on their behalf
 
-OS must be very stable to support apps, so becomes hard to extend.
+OS must be very stable to support apps, so becomes hard to extend
 
 <p class="right">
   <img src="microkernel.png" />

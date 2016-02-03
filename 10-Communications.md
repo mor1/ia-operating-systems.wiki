@@ -1,9 +1,9 @@
-## [10] Communication
+# [10] Communication
 
 
 ## Outline
 
-  * Communications
+  * Communication
       * Requirements
       * Inter-Thread Communication
       * Inter-Host Communication
@@ -21,9 +21,9 @@
 
 ----
 
-# Communications
+# Communication
 
-  * __Communications__
+  * __Communication__
       * __Requirements__
       * __Inter-Thread Communication__
       * __Inter-Host Communication__
@@ -75,7 +75,7 @@ Passing data between different hosts:
   * Nowadays often virtual hosts
 
 Key distinction is that there is now no shared memory, so some form of
-transmission medium must be used -- __networking__
+transmission medium must be used &mdash; __networking__
 
 Also not discussed here!
   * In some sense it is "harder" than IPC because real networks are inherently:
@@ -89,8 +89,8 @@ Also not discussed here!
 
 In the context of this course, we are concerned with __Inter-Process
 Communication__ (IPC)
-  * What it says on the tin -- communication between processes on the same host
-  * Key point -- it is possible to share memory between those processes
+  * What it says on the tin &mdash; communication between processes on the same host
+  * Key point &mdash; it is possible to share memory between those processes
 
 Given the protection boundaries imposed by the OS, by design, the OS must be
 involved in any communication between processes
@@ -103,7 +103,7 @@ involved in any communication between processes
 
 # Inter-Process Communication
 
-  * Communications
+  * Communication
   * __Inter-Process Communication__
       * __Concept__
       * __`fork(2)`, `wait(2)`__
@@ -134,8 +134,8 @@ Simply put, `fork(2)` allows a process to clone itself:
   * Child receives copy-on-write (COW) snapshot of parent's address space
 
 Parent typically then either:
-  * Detaches from child -- hands responsibility back to `init` process
-  * Waits for child -- calling `wait(2)`, parent blocks until child exits
+  * Detaches from child &mdash; hands responsibility back to `init` process
+  * Waits for child &mdash; calling `wait(2)`, parent blocks until child exits
 
 
 ## Signals
@@ -150,7 +150,7 @@ Among the more common ones:
   * `SIGINT`: terminal interrupt (2)
   * `SIGKILL`: terminate the process [cannot be caught or ignored] (9)
   * `SIGTERM`: terminate process (15)
-  * `SIGSEGV`: segmentation fault -- process made an invalid memory reference
+  * `SIGSEGV`: segmentation fault &mdash; process made an invalid memory reference
   * `SIGUSR1/2`: two user signals [system defined numbers]
 
 Use `sigaction(2)` to specify what function the signalled process should invoke
@@ -164,7 +164,7 @@ on receipt of a given signal
 </p>
 
 Simplest form of IPC: `pipe(2)` returns a pair of __file descriptors__
-  * (`fd[0]`, `fd[1]_` are the (read, write) fds
+  * (`fd[0]`, `fd[1]`) are the (read, write) fds
 
 Coupled with `fork(2)`, can now communicate between processes:
   * Invoke `pipe(2)` to get read/write fds
@@ -175,7 +175,7 @@ Coupled with `fork(2)`, can now communicate between processes:
 
 ## Named Pipes / FIFOs
 
-The same as `pipe(2)` -- except that it has a name, and isn't just an array of
+The same as `pipe(2)` &mdash; except that it has a name, and isn't just an array of
 two fds
   * This means that the two parties can coordinate without needing to be in a
     parent/child relationship
@@ -193,12 +193,12 @@ reading
 
 ## Shared Memory Segments
 
-What it says on the tin -- obtain a segment of memory that is shared between two
+What it says on the tin &mdash; obtain a segment of memory that is shared between two
 (or more) processes
   * `shmget(2)` to get a segment
   * `shmat(2)` to attach to it
 
-Then read and write simply via pointers -- need to impose concurrency control to
+Then read and write simply via pointers &mdash; need to impose concurrency control to
 avoid collisions though
 
 Finally:
@@ -214,14 +214,14 @@ __Locking__ can be mandatory (enforced) or advisory (cooperative)
   * Processes can then coordinate over access to files
   * `read(2)`, `write(2)`, `seek(2)` to interact and navigate
 
-__Memory Mapped Files__ present a simpler -- and often more efficient -- API
+__Memory Mapped Files__ present a simpler &mdash; and often more efficient &mdash; API
   * `mmap(2)` "maps" a file into memory so you interact with it via a pointer
   * Still need to lock or use some other concurrency control mechanism
 
 
 ## Unix Domain Sockets
 
-__Sockets__ are commonly used in network programming -- but there is
+__Sockets__ are commonly used in network programming &mdash; but there is
 (effectively) a shared memory version for use between local processes, having
 the same API:
   * `socket(2)` creates a socket, using `AF_UNIX`
@@ -238,7 +238,7 @@ Finally, `socketpair(2)` uses sockets to create a full-duplex pipe
 
 # Summary
 
-  * Communications
+  * Communication
       * Requirements
       * Inter-Thread Communication
       * Inter-Host Communication

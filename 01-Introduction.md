@@ -49,17 +49,17 @@
 ## Recommended Reading
 
   * Tannenbaum A S. (1990) _Structured Computer Organization (3rd Ed.)_
-    Prentice-Hall 1990.
+    Prentice-Hall 1990
   * Patterson D and Hennessy J. (1998) _Computer Organization & Design (2rd
-    Ed.)_ Morgan Kaufmann.
+    Ed.)_ Morgan Kaufmann
   * Bacon J (1997) [and Harris T. (2003)] _Concurrent Systems_
-    [or _Operating Systems_]. Addison Wesley.
+    [or _Operating Systems_]. Addison Wesley
   * Silberschatz A, Peterson J and Galvin P. (1998) _Operating Systems Concepts
-    (5th Ed.)_ Addison Wesley.
+    (5th Ed.)_ Addison Wesley
   * Leffler, S. (1989). _The Design and Implementation of the 4.3BSD Unix
-    Operating System_ Addison-Wesley.
+    Operating System_ Addison-Wesley
   * McKusick, M.K., Neville-Neil, G.N. & Watson, R.N.M. (2014) _The Design and
-    Implementation of the FreeBSD Operating System (2nd Ed.)_ Pearson Education.
+    Implementation of the FreeBSD Operating System (2nd Ed.)_ Pearson Education
 
 
 ----
@@ -402,11 +402,11 @@ thus typically saves values of all (or most) register, restoring with `rti`
 Interrupts good but (e.g.) livelock a problem. Even better is a device which can
 read and write processor memory directly &mdash; enter __Direct Memory Access__
 (DMA). A generic DMA "command" might include:
-  * source address
-  * source increment / decrement / do nothing
-  * sink address
-  * sink increment / decrement / do nothing
-  * transfer size
+  * Source address
+  * Source increment / decrement / do nothing
+  * Sink address
+  * Sink increment / decrement / do nothing
+  * Transfer size
 
 Get just one interrupt at end of data transfer. DMA channels may be provided by
 dedicated DMA controller, or by devices themselves: e.g. a disk controller that
