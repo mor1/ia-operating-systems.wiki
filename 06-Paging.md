@@ -1,4 +1,4 @@
-# [05] Paging
+# [06] Paging
 
 
 ## Outline
@@ -15,9 +15,9 @@
     * Page Replacement Algorithms
 + Performance
     + Frame Allocation
-    + Thrashing
-    + Working Set
+    + Thrashing & Working Set
     + Pre-paging
+    + Page Sizes
 
 
 ----
@@ -36,18 +36,18 @@
 
 ## Paged Virtual Memory
 
-Another solution is to allow a process to exist in non-contiguous memory, i.e.
+Another solution is to allow a process to exist in non-contiguous memory, i.e.,
 
 <p class="center" style="width:55%">
   <img src="paging-basic-compact.png" />
 </p>
 
-  * divide __physical__ memory into __frames__, small fixed-size blocks
-  * divide __logical__ memory into __pages__, same size blocks pages (typically
-    4K)
-  * each CPU-generated address is a page number $p$ with page offset $o$.
-  * page table contains associated frame number $f$
-  * usually have $|p| \gg |f|$ so also record whether mapping valid.
+  * Divide __physical__ memory into __frames__, small fixed-size blocks
+  * Divide __logical__ memory into __pages__, blocks of the same size (typically
+    4kB)
+  * Each CPU-generated address is a page number $p$ with page offset $o$
+  * Page table contains associated frame number $f$
+  * Usually have $|p| \gg |f|$ so also record whether mapping valid
 
 
 ## Paging Pros and Cons
@@ -56,9 +56,9 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.
   <img src="mm-log-addr.png" />
 </p>
 
-+ Hardware support required -- frequently defines the page size, typically a
-  power of 2 (making address fiddling easy) ranging from 512 to 8192 bytes
-  (0.5kB -- 8kB)
++ Hardware support required &mdash; frequently defines the page size, typically a
+  power of 2 (making address fiddling easy) ranging from 512B to 8192B (0.5kB --
+  8kB)
 + Logical address space of $2m$ and page size $2n$ gives $p = m-n$ bits and $o =
    m$ bits
 + Note that paging is itself a form of dynamic relocation: simply change page
@@ -75,46 +75,46 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.
 * Memory allocation becomes easier but OS must maintain a page table per process
     * No external fragmentation (in physical memory at least), but get internal
       fragmentation: a process may not use all of final page
-    * Indicates use of small page sizes -- but there's a significant per-page
+    * Indicates use of small page sizes &mdash; but there's a significant per-page
       overhead: the __Page Table Entries__ (PTEs) themselves, plus that disk IO
       is more efficient with larger pages
-    * Typically 2-4kB nowadays (memory cheaper)
+    * Typically 2 &mdash; 4kB nowadays (memory is cheaper)
 
 
 ## Paging Pros and Cons
 
-* Clear separation between user (process) and system (OS) view of memory usage.
+* Clear separation between user (process) and system (OS) view of memory usage
     * Process sees single logical address space; OS does the hard work
-    * Process cannot address memory they don't own -- cannot reference a page it
+    * Process cannot address memory they don't own &mdash; cannot reference a page it
       doesn't have access to
-    * OS can map system resources into user address space e.g. IO buffer
-    * OS must keep track of free memory; typically in frame table 8
+    * OS can map system resources into user address space, e.g., IO buffer
+    * OS must keep track of free memory; typically in __frame table__
 * Adds overhead to context switching
     * Per process page table must be mapped into hardware on context switch
     * The page table itself may be large and extend into physical memory
 
 
-## Page Tables (PTs)
+## Page Tables
 
-Rely on hardware support:
+__Page Tables__ (PTs) rely on hardware support:
 + Simplest case: set of dedicated relocation registers
     + One register per page, OS loads registers on context switch
-    + e.g., PDP-11 16 bit address, 8kB pages thus 8 PT registers
-    + each memory reference goes through these so they must be fast
+    + E.g., PDP-11 16 bit address, 8kB pages thus 8 PT registers
+    + Each memory reference goes through these so they must be fast
 + Ok for small PTs but what if we have many pages (typically $O(10^6)$)
-    + Solution: Keep PT in memory, then just one MMU register needed, the Page
-      Table Base Register (PTBR)
+    + Solution: Keep PT in memory, then just one MMU register needed, the __Page
+      Table Base Register__ (PTBR)
     + OS switches this when switching process
-+ Problem: PTs might still be very big.
-    + keep a PT length register (PTLR) to indicate size of PT.
-    + or use a more complex structure (see later)
++ Problem: PTs might still be very big
+    + Keep a __PT Length Register__ (PTLR) to indicate size of PT
+    + Or use a more complex structure (see later)
 + Problem: need to refer to memory twice for every "actual" memory reference
-    + Solution: use a translation lookaside buffer (TLB)
+    + Solution: use a __Translation Lookaside Buffer__ (TLB)
 
 
 ## TLB Operation
 
-When memory is referenced, present TLB with logical memory address.
+When memory is referenced, present TLB with logical memory address
   * If PTE is present, get an immediate result
   * Otherwise make memory reference to PTs, and update the TLB
   * Latter case is typically 10% slower than direct memory reference
@@ -128,8 +128,8 @@ When memory is referenced, present TLB with logical memory address.
 
 As with any cache, what to do when it's full, how are entries shared?
   * If full, discard entries typically Least Recently Used (LRU) policy
-  * Context switch requires TLB flush to prevent next process using wrong PTEs.
-    Mitigate cost through __process tags__ (how?)
+  * Context switch requires TLB flush to prevent next process using wrong PTEs
+    &mdash; Mitigate cost through __process tags__ (how?)
 
 Performance is measured in terms of __hit ratio__, proportion of time a PTE is
 found in TLB. Example:
@@ -139,9 +139,9 @@ found in TLB. Example:
     memory access time__?
       * 0.8 x 120 + 0.2 x 220 = 140 ns
       <!-- .element: class="fragment" data-fragment-index="1" -->
-  * Now increase hit ratio to 98% -- what is the new effective access time?
+  * Now increase hit ratio to 98% &mdash; what is the new effective access time?
       <!-- .element: class="fragment" data-fragment-index="2" -->
-      * 0.98 x 120 + 0.02 x 220 = 122 ns -- just a 13% improvement
+      * 0.98 x 120 + 0.02 x 220 = 122 ns &mdash; just a 13% improvement
       <!-- .element: class="fragment" data-fragment-index="3" -->
       * (Intel 80486 had 32 registers and claimed a 98% hit ratio)
       <!-- .element: class="fragment" data-fragment-index="4" -->
@@ -153,14 +153,15 @@ found in TLB. Example:
   <img src="mpts.png" />
 </p>
 
-Most modern systems can support very large ($2^{32}$, $2^{64}$) address spaces,
-leading to very large PTs which we don't really want to keep all of in main
-memory.
+Most modern systems can support very large `$(2^{32}$`, `$2^{64})$` address
+spaces, leading to very large PTs which we don't really want to keep all of in
+main memory
 
 Solution is to split the PT into several sub-parts, e.g., two, and then page the
 page table:
-  * Divide the page number into two parts, e.g., 20 bit __page number__, 12 bit
-    __page offset__
+  * Divide the page number into two parts
+
+    e.g., 20 bit __page number__, 12 bit __page offset__
   * Then divide the page number into __outer__ and __inner__ parts of 10 bits
     each
 
@@ -201,7 +202,7 @@ register (`cr3`). The lookup results (usually) in the address of a page table.
 Next 10 bits index the __page table__, retrieving the __page frame address__.
 Finally, add in the low 12 bits as the __page offset__. Note that the page
 directory and page tables are exactly one page each themselves (not by
-accident).
+accident)
 
 
 ## Protection Issues
@@ -209,41 +210,42 @@ accident).
 Associate __protection bits__ with each page, kept in page tables (and TLB),
 e.g. one bit for read, one for write, one for execute (`RWX`). Might also
 distinguish whether may only be accessed
-when executing in kernel mode, e.g.
+when executing in kernel mode, e.g.,
 
 <p class="center">
   <img src="pte.png" />
 </p>
 
 As the address goes through the page hardware, can check protection bits--
-though note this only gives _page granularity_ protection, not byte granularity.
+though note this only gives _page granularity_ protection, not byte granularity
 
 Any attempt to violate protection causes hardware trap to operating system code
 to handle. The entry in the TLB will have a valid/invalid bit indicating whether
 the page is mapped into the process address space. If invalid, trap to the OS
-handler to map the page.
+handler to map the page
 
 Can do lots of interesting things here, particularly with regard to sharing,
-virtualisation, ...
+virtualization, ...
 
 
 ## Shared Pages
 
 Another advantage of paged memory is code/data sharing, for example:
   * Binaries: editor, compiler etc.
-  * Libraries: shared objects, DLLs.
+  * Libraries: shared objects, DLLs
+
 So how does this work?
-  * Implemented as two logical addresses which map to one physical address.
+  * Implemented as two logical addresses which map to one physical address
   * If code is re-entrant (i.e. stateless, non-self modifying) it can be easily
-    shared between users.
+    shared between users
   * Otherwise can use copy-on-write technique:
-      * mark page as read-only in all processes.
-      * if a process tries to write to page, will trap to OS fault handler.
-      * can then allocate new frame, copy data, and create new page table
-        mapping.
+      * Mark page as read-only in all processes
+      * If a process tries to write to page, will trap to OS fault handler
+      * Can then allocate new frame, copy data, and create new page table
+        mapping
   * (May use this for lazy data sharing too)
 
-Requires additional book-keeping in OS, but worth it, e.g. many hundreds of MB
+Requires additional book-keeping in OS, but worth it, e.g., many hundreds of MB
 shared code on this laptop. (Though nowadays, see unikernels!)
 
 
@@ -259,14 +261,14 @@ shared code on this laptop. (Though nowadays, see unikernels!)
 + Performance
 
 
-## Virtual Memory (VM)
+## Virtual Memory
 
 _Virtual addressing_ allows us to introduce the idea of __virtual memory__
   * Already have valid or invalid page translations; introduce  "non-resident
     designation and put such pages on a non-volatile backing store
-  * Processes access non-resident memory just as if it were "the real thing".
+  * Processes access non-resident memory just as if it were "the real thing"
 
-__Virtual memory__ (VM) has several benefits:
+__Virtual Memory__ (VM) has several benefits:
   * __Portability__: programs work regardless of how much actual memory present;
     programs can be larger than physical memory
   * __Convenience__: programmer can use e.g. large sparse data structures with
@@ -279,7 +281,7 @@ __Virtual memory__ (VM) has several benefits:
 
 ## VM Implementation
 
-VM is typically implemented via demand paging:
+Typically implemented via demand paging:
   * Programs (executables) reside on disk
   * To execute a process we load pages in on demand; i.e. as and when they are
     referenced
@@ -291,28 +293,28 @@ VM is typically implemented via demand paging:
 ## Demand Paging Details
 
 When loading a new process for execution:
-  * create its address space (page tables, etc)
-  * mark PTEs as either invalid or non-resident
-  * add PCB to scheduler
+  * Create its address space (page tables, etc)
+  * Mark PTEs as either invalid or non-resident
+  * Add PCB to scheduler
 
 Then whenever we receive a page fault, check PTE:
-  * if due to invalid reference, kill process
-  * otherwise due to non-resident page, so "page in" the desired page:
-      * find a free frame in memory
-      * initiate disk IO to read in the desired page
-      * when IO is finished modify the PTE for this page to show that it is now
+  * If due to invalid reference, kill process
+  * Otherwise due to non-resident page, so "page in" the desired page:
+      * Find a free frame in memory
+      * Initiate disk IO to read in the desired page
+      * When IO is finished modify the PTE for this page to show that it is now
         valid
-      * restart the process at the faulting instruction
+      * Restart the process at the faulting instruction
 
 
 ## Demand Paging: Issues
 
 Above process  makes the fault invisible to the process, but:
-  * Requires care to save process state correctly on fault.
+  * Requires care to save process state correctly on fault
   * Can be particularly awkward on a CPU with pipelined decode as we need to
-    wind back (e.g., MIPS, Alpha).
+    wind back (e.g., MIPS, Alpha)
   * Even worse on on CISC CPU where single instruction can move lots of data,
-    possibly across pages -- we can't restart the instruction so rely on help
+    possibly across pages &mdash; we can't restart the instruction so rely on help
     from microcode (e.g., to test address before writing). Can possibly use
     temporary registers to store moved data
   * Similar difficulties from auto-increment/auto-decrement instructions, e.g.,
@@ -322,26 +324,26 @@ Above process  makes the fault invisible to the process, but:
 
 Scheme described above is pure demand paging: don't bring in pages until needed
 so get lots of page faults and IO when process begins; hence many real systems
-explicitly load some core parts of the process first.
+explicitly load some core parts of the process first
 
 
 ## Page Replacement
 
 To page in from disk, we need a free frame of physical memory to hold the data
-we're reading in-- but in reality, the size of physical memory is limited so
+we're reading in &mdash; but in reality, the size of physical memory is limited so
 either:
-  * discard unused pages if total demand for pages exceeds physical memory size
-  * or swap out an entire process to free some frames
+  * Discard unused pages if total demand for pages exceeds physical memory size
+  * Or swap out an entire process to free some frames
 
 Modified algorithm: on a page fault we
-  1. locate the desired replacement page on disk
-  2. select a free frame for the incoming page:
-      1. if there is a free frame use it, otherwise select a victim page to
-         free,
-      2. then write the victim page back to disk, and
-      3. finally mark it as invalid in its process page tables
-  3. read desired page into the now free frame
-  4. restart the faulting process
+  1. Locate the desired replacement page on disk
+  2. Select a free frame for the incoming page:
+      1. If there is a free frame use it, otherwise select a victim page to
+         free
+      2. Then write the victim page back to disk
+      3. Finally mark it as invalid in its process page tables
+  3. Read desired page into the now free frame
+  4. Restart the faulting process
 
 ...thus, having no frames free effectively doubles the page fault service time
 
@@ -373,7 +375,7 @@ we've no idea whether replaced page will be used again or not: eviction is
 independent of page use frequency. In general this is very simple but pretty
 bad:
   * Can actually end up discarding a page currently in use, causing an immediate
-    fault and next in queue to be replaced -- really slows system down
+    fault and next in queue to be replaced &mdash; really slows system down
   * Possible to have more faults with increasing number of frames (__Belady's
     anomaly__)
 
@@ -389,10 +391,10 @@ serves as a good baseline for other algorithms
 Replace the page which has not been used for the longest amount of time.
 Equivalent to OPT with time running backwards. Assumes that the past is a good
 predictor of the future. Can still end up replacing pages that are about to be
-used.
+used
 
 Generally considered  quite a good replacement algorithm, though may require
-substantial hardware assistance.
+substantial hardware assistance
 
 But! How do we determine the LRU ordering?
 
@@ -404,7 +406,7 @@ But! How do we determine the LRU ordering?
   * Replace page with smallest time value
 
 Problems:
-  * Requires a search to find minimum counter value;
+  * Requires a search to find minimum counter value
   * Adds a write to memory (PTE) on every memory reference
   * Must handle clock overflow
 
@@ -451,7 +453,7 @@ Instead of just a single bit, the OS:
 
 Then select lowest value page (or one of) to replace
   * Keeps the history for the last 8 clock sweeps
-  * Interpreting bytes as `u_int`s, then LRU page is _min(add bits)_
+  * Interpreting bytes as `u_int`s, then LRU page is min(_additional\_bits_)
   * May not be unique, but gives a candidate set
 
 
@@ -468,19 +470,19 @@ Then select lowest value page (or one of) to replace
 
 Guaranteed to terminate after at most one cycle, with the worst case having the
 second chance devolve into a FIFO if all pages are referenced. A page given a
-second chance is the last to be replaced.
+second chance is the last to be replaced
 
 
 ## Implementing Second-chance FIFO
 
 Often implemented with a circular queue and a current pointer; in this case
-usually called __clock__.
+usually called __clock__
 
 If no hardware is provided, reference bit can emulate:
-  * to clear "reference bit", mark page no access
-  * if referenced then trap, update PTE, and resume
-  * to check if referenced, check permissions
-  * can use similar scheme to emulate modified bit
+  * To clear "reference bit", mark page no access
+  * If referenced then trap, update PTE, and resume
+  * To check if referenced, check permissions
+  * Can use similar scheme to emulate modified bit
 
 
 ## Other Replacement Schemes
@@ -506,9 +508,9 @@ __Counting Algorithms__: keep a count of the number of references to each page
   * The page to replace is one application has just finished with, i.e. most
     recently used
   * Track page faults and look for sequences
-  * Discard the kth in victim sequence
+  * Discard the `$k$`th in victim sequence
 
-__Application-specific__: stop trying to second guess what's going on and
+__Application-specific__: stop trying to second-guess what's going on and
 provide hook for application to suggest replacement, but must be careful with
 denial of service
 
@@ -521,9 +523,9 @@ denial of service
 * Virtual Memory
 + __Performance__
     + __Frame Allocation__
-    + __Thrashing__
-    + __Working Set__
+    + __Thrashing & Working Set__
     + __Pre-paging__
+    + __Page Sizes__
 
 
 ## Performance Comparison
@@ -535,7 +537,7 @@ denial of service
 This plot shows page-fault rate against number of physical frames for a
 pseudo-local reference string (note offset _x_ origin). We want to minimise area
 under curve. FIFO could exhibit _Belady's Anomaly_ (but doesn't here). Can see
-that getting frame allocation right has major impact -- much more than which
+that getting frame allocation right has major impact &mdash; much more than which
 algorithm you use!
 
 
@@ -561,18 +563,17 @@ to which process ("page colouring")
 
 ## Frame Allocation: Global Schemes
 
-Most page replacement schemes are global: all pages considered for
-replacement.
-  * Allocation policy implicitly enforced during page-in:
+Most page replacement schemes are global: all pages considered for replacement
+  * Allocation policy implicitly enforced during page-in
   * Allocation succeeds iff policy agrees
   * _Free frames_ often in use so steal them!
 
 For example, on a system with 64 frames and 5 processes:
   * If using fair share, each processes will have 12 frames, with four left over
-    (maybe).
+    (maybe)
   * When a process dies, when the next faults it will succeed in allocating a
     frame
-  * Eventually all will be allocated.
+  * Eventually all will be allocated
   * If a new process arrives, need to steal some pages back from the existing
     allocations
 
@@ -580,7 +581,7 @@ For example, on a system with 64 frames and 5 processes:
 ## Frame Allocation: Comparison to Local
 
 Also get __local page replacement schemes__: victim always chosen from within
-process.
+process
 
 In global schemes the process cannot control its own page fault rate, so
 performance may depend  entirely on what other processes page in/out
@@ -600,30 +601,29 @@ Global are optimal for throughput and are the most common
 More processes entering the system causes the __frames-per-process__ allocated
 to reduce. Eventually we hit a wall: processes end up stealing frames from each
 other, but then need them back so fault. Ultimately the number of runnable
-processes plunges.
+processes plunges
 
 A process can _technically_ run with minimum-free frames available but will have
 a very high page fault rate. If we're very unlucky, OS monitors CPU utilisation
-and increases level of multiprogramming if utilisation is too low: machine dies.
+and increases level of multiprogramming if utilisation is too low: machine dies
 
-Avoid thrashing by giving processes as many frames as they "need", and if we
-can't, we must reduce the MPL -- a better page-replacement algorithm will not
-help.
+Avoid thrashing by giving processes as many frames as they "need" and, if we
+can't, we must reduce the MPL &mdash; a better page-replacement algorithm will not
+help
 
 
 ## Locality of Reference
 
-<p class="right" width="150%">
+<p class="center" style="width:60%">
   <img src="missadr2.png"/>
 </p>
 
 In a short time interval, the locations referenced by a process tend to be
-grouped into a few regions in its address space.
-
-+ procedure being executed
-+ sub-procedures
-+ data access
-+ stack variables
+grouped into a few regions in its address space:
++ Procedure being executed
++ Sub-procedures
++ Data access
++ Stack variables
 
 Note: demonstrate locality in both space and time.
 
@@ -632,45 +632,38 @@ Note: demonstrate locality in both space and time.
 
 We can use the locality of reference principle to help determine how many frames
 a process needs:
-  + define the Working Set (Denning, 1967)
-    + set of pages that a process needs in store at “the same time” to make any
-      progress
-  + varies between processes and during execution
-  + assume process moves through phases
-  + in each phase, get (spatial) locality of reference
-  + from time to time get phase shift
+  + Define the __Working Set__ (WS) (Denning, 1967)
+
+    _Set of pages that a process needs in store at "the same time" to make any
+    progress_
+  + Varies between processes and during execution
+  + Assume process moves through phases
+  + In each phase, get (spatial) locality of reference
+  + From time to time get phase shift
 
 
-## Avoiding Thrashing
+## Calculating Working Set
 
 Then OS can try to prevent thrashing by maintaining sufficient pages for current
 phase:
-+ sample page reference bits every e.g. 10ms
-+ if a page is "in use", say it's in the working set
-+ sum working set sizes to get total demand D
-+ if $D > m$ we are in danger of thrashing
-+ In general, a working set can be used as a scheme to determine allocation for
-  each process.
+  * Sample page reference bits every, e.g., 10ms
+  * Define window size $\Delta$ of most recent page references
+  * If a page is "in use", say it's in the working set
+  * Gives an approximation to locality of program
+  * Given the size of the working set for each process $WSS_i$, sum working set
+    sizes to get total demand `$D$`
+  * If `$D > m$` we are in danger of thrashing &mdash; suspend a process
 
-
-## Calculation of Working Set
-
-+ Define window size $\Delta$ of most recent page references
-+ If a page is "in use" it is in the working set
-+ Gives an approximation to locality of program
-+ Given the size of the working set for each process $WSS_i$, can compute total
-  frame demand $D$
-+ If $D > m$ we are in danger of thrashing -- suspend a process
-
-This optimises CPU util but has the need to compute $WSS$ (moving window across
-stream). Can approximate with periodic timer and some page reference script.
-After some number of intervals (i.e., of bits of state) consider pages with
-count < 0 to be in WS.
+This optimises CPU util but has the need to compute `$WSS_i$` (moving window
+across stream). Can approximate with periodic timer and some page reference
+script. After some number of intervals (i.e., of bits of state) consider pages
+with count < 0 to be in WS. In general, a working set can be used as a scheme to
+determine allocation for each process
 
 
 ## Pre-paging
 
-+ Pure demand paging causes a large number of PF when process starts.
++ Pure demand paging causes a large number of PF when process starts
 
 + Can remember the WS for a process and pre-page the required frames when
   process is resumed (e.g. after suspension)
@@ -685,27 +678,16 @@ count < 0 to be in WS.
 
 + Trade-off the size of the PT and the degree of fragmentation as a result
 
-+ Typical values are 512Bytes to 16KBytes -- but should be reduce the numbers of
-  queries, or ensure that the window is covered.
++ Typical values are 512B to 16kB &mdash; but should be reduce the numbers of
+  queries, or ensure that the window is covered
 
 + Larger page size means fewer page faults
     + Historical trend towards larger page sizes
-    + Eg., 386: 4K, 68030: 256 bytes to 32K
+    + Eg., 386: 4kB, 68030: 256B to 32kB
 
-So, a page of 1K, 56ms for 2 pages of 512B but smaller page allows us to watch
+So, a page of 1kB, 56ms for 2 pages of 512B but smaller page allows us to watch
 locality more accurately. Page faults remain costly because CPU and memory much
-much faster than disk.
-
-
-## Page Sizes
-
-Introduce second level cache? [and so on?] Today many processors (e.g. alpha,
-x86, ARM) have multiple page sizes: tricky for O/S to use ... benefits for TLB
-(and probably page table size).
-
-* Not so many options for MPTs; but recall GPTs and CPTs.
-
-* Partial sub-block TLBs are what are really required.
+much faster than disk
 
 
 ----
@@ -724,6 +706,6 @@ x86, ARM) have multiple page sizes: tricky for O/S to use ... benefits for TLB
     * Page Replacement Algorithms
 + Performance
     + Frame Allocation
-    + Thrashing
-    + Working Set
+    + Thrashing & Working Set
     + Pre-paging
+    + Page Sizes

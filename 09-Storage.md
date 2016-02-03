@@ -1,4 +1,4 @@
-# [08] Storage
+# [09] Storage
 
 
 ## Outline
@@ -31,7 +31,7 @@
 
 ## Filesystem
 
-<p class="left" style="width:60%">
+<p class="right" style="width:60%">
   <img src="filemgt.png" />
 </p>
 
@@ -45,7 +45,7 @@ We will look only at very simple filesystems here, having two main components:
 ## What is a File?
 
 The basic abstraction for non-volatile storage:
-  * User abstraction -- compare/contrast with segments for memory
+  * User abstraction &mdash; compare/contrast with segments for memory
   * Many different types:
       * Data: numeric, character, binary
       * Program: source, object, executable
@@ -62,8 +62,8 @@ Can have varied internal structure:
 
 OS split between _text_ and _binary_ is quite common where text files are
 treated as
-  * a sequence of lines each terminated by a special character, and
-  * (often) with an explicit EOF character.
+  * A sequence of lines each terminated by a special character, and
+  * With an explicit EOF character (often)
 
 Can map everything to a byte sequence by inserting appropriate control
 characters, and interpretation in code. Question is, who decides:
@@ -80,14 +80,14 @@ Files usually have at least two kinds of "name":
   * May have a third, __User File Identifier__ (UFID) used to identify open
     files in applications
 
-Mapping from human name to SFID is held in a directory, e.g.
+Mapping from human name to SFID is held in a directory, e.g.,
 <p class="left">
   <img src="directory.png" />
 </p>
 
 Note that directories are _also_ non-volatile so they must be stored on disk
-along with files -- which explains why the storage system sits "below" the
-directory service.
+along with files &mdash; which explains why the storage system sits "below" the
+directory service
 
 
 ## File Metadata
@@ -97,16 +97,16 @@ directory service.
 </p>
 
 NB. Having resolved the name to an SFID, the actual mapping from SFID to __File
-Control Block__ (FCB) is OS and filesystem specific.
+Control Block__ (FCB) is OS and filesystem specific
 
 In addition to their contents and their name(s), files typically have a number
-of other attributes or __metadata__, e.g.
+of other attributes or __metadata__, e.g.,
   * __Location__: pointer to file location on device
   * __Size__: current file size
-  * __Type__: needed if system supports di↵erent types
+  * __Type__: needed if system supports different types
   * __Protection__: controls who can read, write, etc.
   * __Time__, __date__, and __user identification__: data for protection,
-    security and usage monitoring.
+    security and usage monitoring
 
 
 ----
@@ -140,7 +140,7 @@ the file on-disk. What are the requirements?
       *  naming problem
       *   grouping problem
   * __Two-level directory__: one directory per user
-      * access via pathname (e.g. bob:hello.java)
+      * access via pathname (e.g., `bob:hello.java`)
       * can have same filename for different user
       * ... but still no grouping capability.
 
@@ -160,10 +160,10 @@ Create/delete files relative to a given directory
 
 Efficient searching and arbitrary grouping capability
 
-The human name is then the full path name, though these can get unwiedly, e.g.
+The human name is then the full path name, though these can get unwiedly, e.g.,
 `/usr/groups/X11R5/src/mit/server/os/4.2bsd/utils.c`. Resolve with __relative
 naming__, __login directory__, __current working directory__. Sub-directory
-deletion either by requiring directory empty, or by recursively deleting.
+deletion either by requiring directory empty, or by recursively deleting
 
 
 ## Structure: DAG
@@ -174,9 +174,9 @@ deletion either by requiring directory empty, or by recursively deleting.
 
 Hierarchy useful but only allows one name per file. Extend to __directed acyclic
 graph__ (DAG) structure: allow shared subdirectories and files, and multiple
-aliases for same thing.
+aliases for same thing
 
-Manage dangling references: use back-references or reference counts.
+Manage dangling references: use back-references or reference counts
 
 Other issues include: __deletion__ (more generally, permissions) and knowing
 when ok to free disk blocks; __accounting__ and who gets "charged" for disk
@@ -189,15 +189,15 @@ usage; and __cycles__, and how we prevent them
   <img src="traverse.png" />
 </p>
 
-Directories are non-volatile so store as "files" on disk, each with own SFID.
+Directories are non-volatile so store as "files" on disk, each with own SFID
   * Must be different types of file, for traversal
   * Operations must also be explicit as info in directory used for access
     control, or could (eg) create cycles
   * Explicit directory operations include:
-      * create/delete directory
-      * list contents
-      * select current working directory
-      * insert an entry for a file (a "link")
+      * Create/delete directory
+      * List contents
+      * Select current working directory
+      * Insert an entry for a file (a "link")
 
 
 ----
@@ -220,8 +220,9 @@ Directories are non-volatile so store as "files" on disk, each with own SFID.
 
 Basic paradigm of use is: open, use, close
 
-Opening or creating a file: `UFID = open(<pathname>)` or `UFID =
-create(<pathname>)`
+Opening or creating a file: <br/>
+`UFID = open(<pathname>)` or <br/>
+`UFID = create(<pathname>)`
   * Directory service recursively searching directories for components of
     `<pathname>`
   * Eventually get `SFID` for file, from which `UFID` created and returned
@@ -238,8 +239,8 @@ Closing a file: `status = close(UFID)`
 </p>
 
 Associate a cursor or file position with each open file (viz. UFID), initialised
-to start of file.
-  * Basic operations: read next or write next, e.g. `read(UFID, buf, nbytes)`,
+to start of file
+  * Basic operations: read next or write next, e.g., `read(UFID, buf, nbytes)`,
     or `read(UFID, buf, nrecords)`
 
 Access pattern:
@@ -250,10 +251,10 @@ Access pattern:
 
 ## Access Control
 
-File owner/creator should be able to control what can be done, by whom.
+File owner/creator should be able to control what can be done, by whom
   * File usually only accessible if user has both directory and file access
     rights
-  * Former to do with lookup process -- can't look it up, can't open it
+  * Former to do with lookup process &mdash; can't look it up, can't open it
   * Assuming a DAG structure, do we use the presented or the absolute path
 
 Access control normally a function of directory service so checks done at file

@@ -1,4 +1,4 @@
-# [03] Scheduling
+# [04] Scheduling
 
 
 ## Outline
@@ -38,49 +38,50 @@
   <img src="schedulers.png" />
 </p>
 
-+ __Job Queue__: batch processes awaiting admission.
-+ __Ready Queue__: processes in main memory, ready and waiting to execute.
++ __Job Queue__: batch processes awaiting admission
++ __Ready Queue__: processes in main memory, ready and waiting to execute
 + __Wait Queue(s)__: set of processes waiting for an IO device (or for other
   processes)
-    + __Job__ scheduler selects processes to put onto the ready queue.
-    + __CPU__ scheduler selects process to execute next and allocates CPU.
+    + __Job__ scheduler selects processes to put onto the ready queue
+    + __CPU__ scheduler selects process to execute next and allocates CPU
 
 
 ## Preemptive vs Non-preemptive
 
-> Recall: OS needs to select a ready process and allocate it the CPU. When?
+> OS needs to select a ready process and allocate it the CPU <br/>When?
 
-+ ...a running process blocks (_running_ -> _blocked_)
-+ ...a process terminates (_running_ -> _exit_)
++ ...a running process blocks (`running $\rightarrow$ blocked`)
++ ...a process terminates (`running $\rightarrow$ exit`)
 
 If scheduling decision is only taken under these conditions, the scheduler
 is said to be
 <!-- .element: class="fragment" data-fragment-index="1" -->
- _non-preemptive_.
+ __non-preemptive__
 <!-- .element: class="fragment" data-fragment-index="1" -->
++ ...a timer expires
+<!-- .element: class="fragment" data-fragment-index="2" -->
+ (`running $\rightarrow$ ready`)
+<!-- .element: class="fragment" data-fragment-index="1" -->
++ ...a waiting process unblocks 
+<!-- .element: class="fragment" data-fragment-index="2" -->
+ (`blocked $\rightarrow$ ready`)
+<!-- .element: class="fragment" data-fragment-index="2" -->
 
-
-## Preemptive vs Non-preemptive
-
-> Recall: OS needs to select a ready process and allocate it the CPU. When?
-
-+ ...a running process blocks (_running_ -> _blocked_)
-+ ...a process terminates (_running_ -> _exit_)
-+ ...a timer expires (_running_ -> _ready_)
-+ ...a waiting process unblocks (_blocked_ -> _ready_)
-
-Otherwise it is _preemptive_.
+Otherwise it is
+<!-- .element: class="fragment" data-fragment-index="2" -->
+__preemptive__
+<!-- .element: class="fragment" data-fragment-index="2" -->
 
 
 ## Non-preemptive
 
 + Simple to implement:
-    + no timers, process gets the CPU for as long as desired
+    + No timers, process gets the CPU for as long as desired
 - Open to _denial-of-service_:
-    - malicious or buggy process can refuse to yield
+    - Malicious or buggy process can refuse to yield
 
 Typically includes an _explicit_ `yield` system call or similar, plus _implicit_
-yields e.g., performing IO, waiting.
+yields, e.g., performing IO, waiting
 
 Examples: MS-DOS, Windows 3.11
 
@@ -100,33 +101,33 @@ Examples: Just about everything you can think of :)
 We will usually assume that there's always something ready to run. But what if
 there isn't?
 
-This is quite an important question on modern machine where the
-common case is \>50% idle.
+This is quite an important question on modern machines where the
+common case is \>50% idle
 
 
 ## Idling
 
-Three options:
+> Three options
 
 1. Busy wait in scheduler, e.g., Windows 9x
-    + quick response time
-    - ugly, useless
+    + Quick response time
+    - Ugly, useless
 
 
 ## Idling
 
-Three options:
+> Three options
 
 1. Busy wait in scheduler
 2. Halt processor until interrupt arrives, e.g., modern OSs
-    + saves power (and heat!)
-    + increases processor lifetime
-    - might take too long to stop and start.
+    + Saves power (and reduces heat!)
+    + Increases processor lifetime
+    - Might take too long to stop and start
 
 
 ## Idling
 
-Three options:
+> Three options
 
 1. Busy wait in scheduler
 2. Halt processor until interrupt arrives
@@ -136,10 +137,8 @@ Three options:
     - Uses some memory
     - Might slow interrupt response
 
-----
-
-+ In general there is a trade-off between responsiveness and usefulness.
-+ Consider the important resources and the system complexity.
+In general there is a trade-off between responsiveness and usefulness. Consider
+the important resources and the system complexity
 
 
 ----
@@ -156,60 +155,59 @@ Three options:
 
 ## Scheduling Criteria
 
-Typically one expects to have more than one option -- more than one process is
-_Runnable_.
+Typically one expects to have more than one option &mdash; more than one process is
+`runnable`
 
 On what basis should the CPU scheduler make its decision?
 
 Many different metrics may be used, exhibiting different trade-offs and leading
-to different operating regimes.
+to different operating regimes
 
 
-## CPU Utilization
+## CPU Utilisation
 
-_Maximise the fraction of the time the CPU is actively being used_.
+> Maximise the fraction of the time the CPU is actively being used
 
-Keep the (expensive?) machine as busy as possible.
+Keep the (expensive?) machine as busy as possible
 
 But may penalise processes that do a lot of IO as they appear to result in the
-CPU not being used.
+CPU not being used
 
 
 ## Throughput
 
-_Maximise the number of that that complete their execution per time unit._
+> Maximise the number of that that complete their execution per time unit
 
-Get useful work completed at the highest rate possible.
+Get useful work completed at the highest rate possible
 
 But may penalise long-running processes as short-run processes will complete
-sooner and so are preferred.
+sooner and so are preferred
 
 
 ## Turnaround time
 
-_Minimise the amount of time to execute a particular process._
+> Minimise the amount of time to execute a particular process
 
-Ensures every processes complete in shortest time possible.
-
+Ensures every processes complete in shortest time possible
 
 ## Waiting time
 
-_Minimise the amount of time a process has been waiting in the Ready queue._
+> Minimise the amount of time a process has been waiting in the `ready` queue
 
-Ensures an interactive system remains as responsive as possible.
+Ensures an interactive system remains as responsive as possible
 
-But may penalise IO heavy processes that spend a long time in the Wait queue.
+But may penalise IO heavy processes that spend a long time in the `wait` queue
 
 
 ## Response time
 
-_Minimise the amount of time it takes from when a request was submitted until
- the first response is produced._
+> Minimise the amount of time it takes from when a request was submitted until
+  the first response is produced
 
 Found in time-sharing systems. Ensures system remains as responsive to clients
-as possible under load.
+as possible under load
 
-But may penalise longer running sessions under heavy load.
+But may penalise longer running sessions under heavy load
 
 
 ----
@@ -230,7 +228,7 @@ But may penalise longer running sessions under heavy load.
 ## First-Come First-Served (FCFS)
 
 Simplest possible scheduling algorithm, depending only on the order in which
-processes arrive.
+processes arrive
 
 E.g. given the following demand:
 
@@ -247,23 +245,23 @@ Consider the average waiting time under different arrival orders
 
 __$P_1$, $P_2$, $P_3$__:
 
-  * Waiting time $P_1=0$, $P_2=25$, $P_3=29$.
+  * Waiting time $P_1=0$, $P_2=25$, $P_3=29$
   * Average waiting time: $\frac{(0 + 25 + 29)}{3} = 18$
 
 __$P_3$, $P_2$, $P_1$__:
 
-  * Waiting time $P_1=11$, $P_2=7$, $P_3=0$.
+  * Waiting time $P_1=11$, $P_2=7$, $P_3=0$
   * Average waiting time: $\frac{(11 + 7 + 0)}{3} = 6$
 
 Arriving in reverse order is _three times as good_!
-+ The first case is poor due to the _convoy effect_: later processes are held up
-  behind a long-running first process.
++ The first case is poor due to the __convoy effect__: later processes are held
+  up behind a long-running first process
 + FCFS is simple but not terribly robust to different arrival processes
 
 
 ## Shortest Job First (SJF)
 
-Intuition from FCFS leads us to _shortest job first_ (SJF) scheduling.
+Intuition from FCFS leads us to _shortest job first_ (SJF) scheduling
 
 + Associate with each process the length of its next CPU burst
 
@@ -293,7 +291,7 @@ SJF is optimal with respect to average waiting time:
 
 Simply a preemptive version of SJF: preempt the running process if a new process
 arrives with a CPU burst length less than the remaining time of the current
-executing process.
+executing process
 
 
 ## Example: SRTF
@@ -307,15 +305,15 @@ As before:
 | $P_3$   | $4$          | $1$        |
 | $P_4$   | $5$          | $4$        |
 
-Waiting time for $P_1=9$, $P_2=1$, $P_3=0$, $P_4=2$.
+Waiting time for $P_1=9$, $P_2=1$, $P_3=0$, $P_4=2$
 
-Average waiting time: $\frac{(9+1+0+2)}{4} = 3$.
+Average waiting time: `$\frac{(9+1+0+2)}{4} = 3$`
 
 
 ## Example: SRTF
 
 Surely this is optimal in the face of new runnable processes arriving? Not
-necessarily -- why?
+necessarily &mdash; why?
 
 + Context switches are not free: many very short burst length processes may
   thrash the CPU, preventing useful work being done
@@ -329,7 +327,7 @@ necessarily -- why?
 ## Predicting Burst Lengths
 
 + For both SJF and SRTF require the next "burst length" for each process
-  means we must estimate it.
+  means we must estimate it
 + Can be done by using the length of previous CPU bursts, using exponential
   averaging:
 
@@ -345,22 +343,22 @@ necessarily -- why?
 
 `$$ \tau_{n+1} = \alpha t_n + \ldots + (1-\alpha)^{j}\alpha t_{n-j} + \ldots + (1-\alpha)^{n+1}\tau_{0} $$`
 
-where $\tau_{0}$ is some constant.
+where $\tau_{0}$ is some constant
 
 
 ## Predicting Burst Lengths
 
 + Choose value of $\alpha$ according to our belief about the system, e.g., if we
   believe history irrelevant, choose $\alpha \approx 1$ and then get $\tau_{n+1}
-  \approx t_n $.
+  \approx t_n $
 + In general an exponential averaging scheme is a good predictor if the variance
-  is small.
+  is small
 
 Note:
-+ Since both $\alpha$ and $(1 - \alpha)$ are less than or equal to one, each
-    successive term has less weight than its predecessor.
-+ NB: need some consideration of load, else get (unintuively) increased
-        priorities when increased load.
++ Since both $\alpha$ and `$(1 - \alpha)$` are less than or equal to one, each
+  successive term has less weight than its predecessor
++ NB: need some consideration of load, else get (counter-intuitively) increased
+  priorities when increased load
 
 
 ## Round Robin
@@ -368,11 +366,11 @@ Note:
 A preemptive scheduling scheme for time-sharing systems.
 
 + Define a small fixed unit of time called a quantum (or time-slice), typically
-  10-100 milliseconds
+  10 &mdash; 100 milliseconds
 + Process at the front of the ready queue is allocated the CPU for (up to) one
-  quantum.
+  quantum
 + When the time has elapsed, the process is preempted and appended to the ready
-  queue.
+  queue
 
 
 ## Round Robin: Properties
@@ -380,15 +378,15 @@ A preemptive scheduling scheme for time-sharing systems.
 Round robin has some nice properties:
 
 + Fair: given n processes in the ready queue and time quantum q, each process
-  gets $1/n^{th}$ of the CPU.
+  gets $1/n^{th}$ of the CPU
 + Live: no process waits more than $(n - 1)q$ time units before receiving a CPU
-  allocation.
+  allocation
 + Typically get higher average turnaround time than SRTF, but better average
-  response time.
+  response time
 
 But tricky to  choose the correct size quantum, $q$:
-+ $q$ too large -> FCFS/FIFO
-+ $q$ too small -> context switch overhead too high.
++ $q$ too large becomes FCFS/FIFO
++ $q$ too small becomes context switch overhead too high
 
 
 ## Priority Scheduling
@@ -408,10 +406,10 @@ Simplest form might be just system vs user tasks
 ## Priority Scheduling
 
 + Then allocate CPU to the highest priority process: "highest priority"
-  typically means smallest integer.
-  + get preemptive and non-preemptive variants.
-  + e.g. SJF is a priority scheduling algorithm where priority is the predicted
-    next CPU burst time.
+  typically means smallest integer
+  + Get preemptive and non-preemptive variants
+  + E.g., SJF is a priority scheduling algorithm where priority is the predicted
+    next CPU burst time
 
 
 ## Tie-Breaking
@@ -422,9 +420,9 @@ What do with ties?
 
 + Problem: biases towards CPU intensive jobs (Why?)
 + Solution?
-  - per-process quantum based on usage?
+  - Per-process quantum based on usage?
   <!-- .element: class="fragment" data-fragment-index="1" -->
-  - just ignore the problem?
+  - Just ignore the problem?
   <!-- .element: class="fragment" data-fragment-index="1" -->
 
 
@@ -435,30 +433,30 @@ processes were found which had been submitted in 1967 and had not yet been
 run..._
 
 This is the biggest problem with static priority systems: a low priority process
-is not guaranteed to run -- ever!
+is not guaranteed to run &mdash; ever!
 
 
 ## Dynamic Priority Scheduling
 
 Prevent the starvation problem: use same scheduling algorithm, but allow
-priorities to change over time.
+priorities to change over time
 
-+ Processes have a (static) base priority and a dynamic effective priority.
-    + If process starved for $k$ seconds, increment effective priority.
-    + Once process runs, reset effective priority.
++ Processes have a (static) base priority and a dynamic effective priority
+    + If process starved for $k$ seconds, increment effective priority
+    + Once process runs, reset effective priority
 
 
 ## Example: Computed Priority
 
-+ First used in Dijkstra's THE
-    + timeslots: $...,t,t+1,...$
-    + in each time slot $t$, measure the CPU usage of process $j: u^j$
-    + priority for process $j$ in slot $t + 1$:
-      `$$p^j_{t+1} = f(u^j_t, p^j_t, u^j_{t-1}, p^j_{t-1}, ...)$$`
-    + e.g. $p^j_{t+1} = \frac{p^j_t}{2} + ku^j_t$
-    + penalises CPU bound but supports IO bound
+First used in Dijkstra's THE
+  + Timeslots: $...,t,t+1,...$
+  + In each time slot $t$, measure the CPU usage of process $j: u^j$
+  + Priority for process $j$ in slot $t + 1$:
+    `$$p^j_{t+1} = f(u^j_t, p^j_t, u^j_{t-1}, p^j_{t-1}, ...)$$`
+  + E.g., $p^j_{t+1} = \frac{p^j_t}{2} + ku^j_t$
+  + Penalises CPU bound but supports IO bound
 
-+ Once considered impractical but now such computation considered acceptable
+Once considered impractical but now such computation considered acceptable
 
 
 ----

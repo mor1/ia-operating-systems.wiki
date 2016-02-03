@@ -1,4 +1,4 @@
-# [06] Segmentation
+# [07] Segmentation
 
 
 ## Outline
@@ -39,28 +39,28 @@
 </p>
 
 View memory as a set of segments of no particular size, with no particular
-ordering.
+ordering
 
-This corresponds to typical modular approaches taken to program development.
+This corresponds to typical modular approaches taken to program development
 
 The length of a segment depends on the complexity of the function (e.g.,
-`sqrt`).
+`sqrt`)
 
 
 ## What is a Segment?
 
 Segmentation supports the user-view of memory that the logical address space
-becomes a collection of (typically disjoint) segments.
+becomes a collection of (typically disjoint) segments
 
 Segments have a **name** (or a **number**) and a **length**. Addresses specify
-**segment** and **offset** within segment.
+**segment**, and **offset** within segment
 
 To access memory, user program specifies _segment + offset_, and the compiler
 (or, as in MULTICS, the OS) translates, in contrast to paging where the user is
-unaware of the memory structure and everything is managed invisibly.
+unaware of the memory structure and everything is managed invisibly
 
-With paging, the user is unaware of memory structure -- everything is managed
-invisibly.
+With paging, the user is unaware of memory structure &mdash; everything is managed
+invisibly
 
 
 ----
@@ -79,11 +79,11 @@ invisibly.
 
 ## Implementing Segments
 
-Logical addresses are pairs, (`segment`, `offset`).
+Logical addresses are pairs, (`segment`, `offset`)
 
 For example, the compiler might construct distinct segments for global
 variables, procedure call stack, code for each procedure/function, local
-variables for each procedure/function.
+variables for each procedure/function
 
 Finally the loader takes each segment and maps it to a physical segment number
 
@@ -98,8 +98,8 @@ Finally the loader takes each segment and maps it to a physical segment number
 Maintain a __Segment Table__ for each process:
 
   * If there are too many segments then the table is kept in memory, pointed to
-    by __ST Base Register__ STBR
-  * Also have an __ST Length Register__, STLR, since the number of segments used
+    by __ST Base Register__ (STBR)
+  * Also have an __ST Length Register__ (STLR) since the number of segments used
     by diferent programs will diverge widely
   * ST is part of the process context and hence is changed on each process
     switch
@@ -109,8 +109,8 @@ Maintain a __Segment Table__ for each process:
 ## Implementing Segments: Algorithm
 
 1. Program presents address $(s, d)$.
-2. If $s \geq STLR$ then give up
-2. Obtain table entry at reference $s+STBR$, a tuple of form $(b_s, l_s)$
+2. If `$s \geq$` STLR then give up
+2. Obtain table entry at reference `$s$`+STBR, a tuple of form $(b_s, l_s)$
 3. If $0 \leq d < l_s$ then this is a valid address at location $(b_s, d)$, else
    fault
 
@@ -139,34 +139,34 @@ Maintain a __Segment Table__ for each process:
 
 ## Protection
 
-Segmentation's big advantage is to provide protection between components.
+Segmentation's big advantage is to provide protection between components
 
 That protection is provided _per segment_; i.e. it corresponds to the logical
-view.
+view
 
-__Protection bits__ associated with each ST entry checked in usual way-- e.g.
+__Protection bits__ associated with each ST entry checked in usual way, e.g.,
 instruction segments should not be self-modifying, so are protected against
-writes.
+writes
 
-Could go further-- e.g., place every array in its own segment so that array
-limits can be checked by the hardware.
+Could go further &mdash; e.g., place every array in its own segment so that array
+limits can be checked by the hardware
 
 
 ## Sharing
 
 Segmentation also facilitates sharing of code/data:
-+ each process has its own STBR/STLR
-+ sharing is enabled when two processes have entries for the same physical
++ Each process has its own STBR/STLR
++ Sharing is enabled when two processes have entries for the same physical
   locations
-+ sharing occurs at segment level, with each segment having own protection bits
-  + for data segments can use copy-on-write as per paged case
-+ can share only parts of programs, e.g., C library but there are subtleties
++ Sharing occurs at segment level, with each segment having own protection bits
+  + For data segments can use copy-on-write as per paged case
++ Can share only parts of programs, e.g., C library but there are subtleties
 
 
 ## Sharing: Subtleties
 
 + For example, jumps within shared code
-  + Jump  specified as a condition + transfer address, ie., (`segment`,
+  + Jump  specified as a condition + transfer address, i.e., (`segment`,
     `offset`)
   + Segment is (of course) this one
   + Thus all programs sharing this segment must use the same number to refer to
@@ -195,8 +195,8 @@ Segmentation also facilitates sharing of code/data:
 ## External Fragmentation Returns
 
 Long term scheduler must find spots in memory for all segments of a program.
-Problem is that segments are variable size -- thus, we must handle
-__fragmentation__.
+Problem is that segments are variable size &mdash; thus, we must handle
+__fragmentation__
 
 1. Usually resolved with best/first fit algorithm
 2. External frag may cause process to have to wait for sufficient space
@@ -207,7 +207,7 @@ Tradeoff between compaction/delay depends on average segment size
   * Each byte has its own segment separately relocated quadruples memory use!
   * Fixed size small segments is equivalent to paging!
   * Generally, with small average segment sizes, external fragmentation is small
-    -- more likely to make things fit with lots of small ones (box packing)
+    &mdash; more likely to make things fit with lots of small ones (box packing)
 
 
 ----
@@ -228,12 +228,14 @@ Tradeoff between compaction/delay depends on average segment size
 
 + Protection, Sharing, Demand etc are all per segment or page, depending on
   scheme
-+ For __protection and sharing__, easier to have it per logical entity, ie., per
-  segment
++ For __protection and sharing__, easier to have it per logical entity, i.e.,
+  per segment
 + For __allocation and demand access__ (and, in fact, certain types of sharing
-  such as COW, we prefer paging because:
-   * allocation is easier
-   * cost of sharing/demand loading is minimised
+  such as COW), we prefer paging because:
+   * Allocation is easier
+   * Cost of sharing/demand loading is minimised
+
+<br />
 
 |              | logical view | allocation |
 | ------------ | ------------ | ---------- |
@@ -245,13 +247,13 @@ Tradeoff between compaction/delay depends on average segment size
 
 1. __Paged segments__, used in Multics, OS/2
    + Divide each segment `$s_i$` into `$k = \lceil{(l_i/2^n)}\rceil$` pages,
-     where $l_i$ is the limit (length) of the segment.
-   + Provision one page table per segment.
+     where $l_i$ is the limit (length) of the segment
+   + Provision one page table per segment
    + Unfortunately: high hardware cost and complexity; not very portable
 2. __Software segments__, used in most modern OSs
-   + Consider pages $[m,...,m+l]$ to be a segment.
-   + OS must ensure protection and sharing kept consistent over region.
-   + Unfortunately, leads to a loss of granularity.
+   + Consider pages $[m,...,m+l]$ to be a segment
+   + OS must ensure protection and sharing kept consistent over region
+   + Unfortunately, leads to a loss of granularity
    + However, it is relatively simple and portable
 
 Arguably, main reason hardware segments lost is portability: you can do software
@@ -279,7 +281,7 @@ segmentation hardware
       * Address binding: handling absolute addressing
       * Portability: how much memory does a "standard" machine have?
   * Avoid problems by separating concepts of virtual (logical) and physical
-    addresses (dates to 1962, Atlas computer)
+    addresses (Atlas computer, 1962)
   * Needham's comment "_every problem in computer science can be solved by an
     extra level of indirection_"
 
@@ -292,14 +294,14 @@ segmentation hardware
 
   * Runtime mapping of logical to physical addresses handled by the MMU. Make
     mapping per-process, then:
-  * Allocation problem split:
-      * Virtual address allocation easy.
-      *  Allocate physical memory 'behind the scenes'
-  * Address binding solved:
-      * Bind to logical addresses at compile-time.
-      * Bind to real addresses at load time/run time.
+      * Allocation problem split:
+          * Virtual address allocation easy
+          *  Allocate physical memory 'behind the scenes'
+      * Address binding solved:
+          * Bind to logical addresses at compile-time
+          * Bind to real addresses at load time/run time
   * Modern operating systems use paging hardware and fake out segments in
-    software.
+    software
 
 
 ## Summary: Implementation Considerations
@@ -352,7 +354,7 @@ binary to invoke, at runtime, routines which are dynamically linked:
   * Shared libs must be stateless or concurrency safe or copy on write
 
 Results in smaller binaries (on-disk and in-memory) and increase flexibility
-(fix a bug without relinking all binaries).
+(fix a bug without relinking all binaries)
 
 
 ## Dynamic Loading

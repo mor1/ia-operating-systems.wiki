@@ -1,9 +1,9 @@
-# [07] IO Subsystem
+# [08] IO Subsystem
 
 
 ## Outline
 
-* Input/Output
+* Input/Output (IO)
     * Hardware
     * Device Classes
     * OS Interfaces
@@ -22,7 +22,7 @@
 
 # Input/Output
 
-* __Input/Output__
+* __Input/Output (IO)__
     * __Hardware__
     * __Device Classes__
     * __OS Interfaces__
@@ -97,16 +97,16 @@ devices; IO hardware type (e.g. 10s of serial chips); Polled vs interrupt
 driven; CPU interrupt mechanism
 
 Virtual devices then implemented:
-  * in kernel, e.g. files, terminal devices
-  * in daemons, e.g. spooler, windowing
-  * in libaries, e.g. terminal screen control, sockets
+  * In kernel, e.g. files, terminal devices
+  * In daemons, e.g. spooler, windowing
+  * In libraries, e.g. terminal screen control, sockets
 
 
 ----
 
 # Performing IO
 
-* Input/Output
+* Input/Output (IO)
 * __Performing IO__
     * __Polled Mode__
     * __Interrupt Driven__
@@ -143,9 +143,9 @@ mismatch between CPU and device speeds:
       * Need not be precise (that is, occur at definite point in instruction
         stream)
   * If line is asserted then processor:
-      * saves program counter & processor status
-      * changes processor mode, and
-      * jumps to a well-known address (or contents of a well-known address)
+      * Saves program counter & processor status
+      * Changes processor mode, and
+      * Jumps to a well-known address (or contents of a well-known address)
   * Once interrupt-handling routine finishes, can use e.g. `rti` instruction to
     resume
   * More complex processors may provide:
@@ -161,12 +161,12 @@ Split the implementation into two parts:
   * At the top, $N$ __interrupt service routines__ (ISR; per-device)
 
 Processor-dependent interrupt handler may:
-  * save more registers and establish a language environment
-  * demultiplex interrupt in software and invoke relevant ISR
+  * Save more registers and establish a language environment
+  * Demultiplex interrupt in software and invoke relevant ISR
 
 Device- (not processor-) dependent interrupt service routine will:
-  * for programmed IO device: transfer data and clear interrupt
-  * for DMA devices: acknowledge transfer; request any more pending; signal any
+  * For programmed IO device: transfer data and clear interrupt
+  * For DMA devices: acknowledge transfer; request any more pending; signal any
     waiting processes; and finally enter the scheduler or return
 
 Question: _Who is scheduling whom_?
@@ -179,25 +179,25 @@ Question: _Who is scheduling whom_?
 From programmer's point of view, IO system calls exhibit one of three kinds of
 behaviour:
   * __Blocking__: process suspended until IO completed
-      * easy to use and understand.
-      * insufficient for some needs.
+      * Easy to use and understand.
+      * Insufficient for some needs.
   * __Nonblocking__: IO call returns as much as available
-      * returns almost immediately with count of bytes read or written (possibly
-        0).
-      * can be used by e.g. user interface code.
-      * essentially application-level "polled IO".
+      * Returns almost immediately with count of bytes read or written (possibly
+        0)
+      * Can be used by e.g. user interface code
+      * Essentially application-level "polled IO"
   * __Asynchronous__: process runs while IO executes
       * IO subsystem explicitly signals process when its IO request has
-        completed.
-      * most flexible (and potentially efficient).
-      * also most complex to use
+        completed
+      * Most flexible (and potentially efficient)
+      * Also most complex to use
 
 
 ----
 
 # Handling IO
 
-* Input/Output
+* Input/Output (IO)
 * Performing IO
 * __Handling IO__
     * __Buffering & Strategies__
@@ -216,14 +216,14 @@ size), OS may __buffer__ data in memory. Various buffering strategies:
   * __Circular buffering__: most useful for bursty IO
 
 Buffering is useful for smoothing peaks and troughs of data rate, but can't help
-if on average
-  * process demand > data rate (process will spend time waiting), or
-  * data rate > capability of the system (buffers will fill and data will spill)
+if on average:
+  * Process demand > data rate (process will spend time waiting), or
+  * Data rate > capability of the system (buffers will fill and data will spill)
   * Downside: can introduce __jitter__ which is bad for real-time or multimedia
 
 Details often dictated by device type: character devices often by line; network
 devices particularly bursty in time and space; block devices make lots of fixed
-size transfers and often the major user of IO buffer memory.
+size transfers and often the major user of IO buffer memory
 
 
 ## Single Buffering
@@ -257,6 +257,8 @@ A crude performance comparison between  no buffering and single buffering:
   * Need to manage buffers and processes to ensure process doesn't start
     consuming from an only partially filled buffer
 
+&nbsp;
+
 ## Circular buffering
 
   * Allows consumption from the buffer at a fixed rate, potentially lower than
@@ -288,7 +290,7 @@ To manage all this, the OS kernel  must maintain state for IO components:
   * Character device states
 
 Results in many complex and performance criticial data structures to track
-buffers, memory allocation, "dirty" blocks.
+buffers, memory allocation, "dirty" blocks
 
 Consider reading a file from disk for a process:
   * Determine device holding file
@@ -320,7 +322,7 @@ Improving IO performance remains a significant challenge...
 
 # Summary
 
-* Input/Output
+* Input/Output (IO)
     * Hardware
     * Device Classes
     * OS Interfaces
