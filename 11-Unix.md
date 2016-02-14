@@ -183,7 +183,7 @@ identifier &mdash; a good technique for  ensuring protection between user and ke
 ## File Operations
 
 Operations on files are:
-  * `fd = open (pathname, mode)`
+  * `fd = open(pathname, mode)`
   * `fd = creat(pathname, mode)`
   * `bytes = read(fd, buffer, nbytes)`
   * `count = write(fd, buffer, nbytes)`
@@ -482,7 +482,7 @@ with parents creating children. Four basic operations:
 
   * `pid = ` __`fork`__ `()`
   * `reply =` __`execve`__`(pathname, argv, envp)`
-  * __`exit`__(status)
+  * __`exit`__`(status)`
   * `pid =` __`wait`__` (status)`
 
 <p class="right">

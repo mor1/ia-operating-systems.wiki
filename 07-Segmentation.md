@@ -340,7 +340,7 @@ segmentation hardware
 ## Dynamic Linking
 
 Relatively new appearance in OS (early 80's). Uses _shared objects/libraries_
-(Unix), or _dynamically linked libraries_ (DLLs; Windows) Enables a compiled
+(Unix), or _dynamically linked libraries_ (DLLs; Windows). Enables a compiled
 binary to invoke, at runtime, routines which are dynamically linked:
 
   * If a routine is invoked which is part of the dynamically linked code, this

@@ -191,7 +191,7 @@ E.g., in Unix:
     a 11 byte string
   * Salt followed by these 11 bytes are then stored
 
-Enhance with: biometrics, smart cards, etc
+Enhance with: biometrics, smart cards, etc.
   * ...though most of these can be stolen
 
 
@@ -216,7 +216,7 @@ Partial solution in old days for directly wired terminals:
   * E.g., Windows NT's `Ctrl-Alt-Del` to login &mdash; no-one else can trap it
 
 But, today micros used as terminals
-  * Local software may have been changed-- so carry your own copy of the
+  * Local software may have been changed &mdash; so carry your own copy of the
     terminal program
   * ...but hardware / firmware in public machine may also have been modified
   * Wiretapping is easy
@@ -449,8 +449,8 @@ APIs, etc)
 
 ## `pledge(2)`
 
-One way to reduce the ability of a compromised program to do Bad Things(tm) is
-to remove access to unnecessary system calls
+One way to reduce the ability of a compromised program to do Bad Things&trade;
+is to remove access to unnecessary system calls
 
 Several attempts in different systems, with varying (limited) degrees of
 success:

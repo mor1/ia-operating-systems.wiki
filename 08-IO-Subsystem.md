@@ -144,7 +144,7 @@ mismatch between CPU and device speeds:
         stream)
   * If line is asserted then processor:
       * Saves program counter & processor status
-      * Changes processor mode, and
+      * Changes processor mode
       * Jumps to a well-known address (or contents of a well-known address)
   * Once interrupt-handling routine finishes, can use e.g. `rti` instruction to
     resume

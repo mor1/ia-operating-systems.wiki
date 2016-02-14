@@ -234,8 +234,8 @@ libraries that are used by the process and creating a primary thread. Additional
 threads can be created via the `CreateThread` function
 
 Hybrid static/dynamic priority scheduling:
-  * Priorities 16--31: "real time" (static) priority
-  * Priorities 1--15: "variable" (dynamic) priority
+  * Priorities 16&mdash;31: "real time" (static) priority
+  * Priorities 1&mdash;15: "variable" (dynamic) priority
   * Priority 0 is reserved for the  _zero page thread_
 
 Default quantum 2 ticks ($\sim$20ms) on Workstation, 12 ticks ($\sim$120ms) on
@@ -552,9 +552,10 @@ transactions:
   * After a crash, the file system can be restored to a consistent state by
     processing the log records
 
-Does not guarantee that all the user file data can be recovered after a crash --
-just that metadata files will reflect some prior consistent state. The log is
-stored in the third metadata file at the beginning of the volume (`$Logfile`):
+Does not guarantee that all the user file data can be recovered after a crash
+&mdash; just that metadata files will reflect some prior consistent state. The
+log is stored in the third metadata file at the beginning of the volume
+(`$Logfile`):
   * NT has a generic log file service that could be used by e.g. databases
   * Makes for far quicker recovery after crash
   * Modern Unix filesystems eg., `ext3`, `xfs` use a similar scheme

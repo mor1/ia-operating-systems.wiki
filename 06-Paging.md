@@ -56,9 +56,9 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.,
   <img src="mm-log-addr.png" />
 </p>
 
-+ Hardware support required &mdash; frequently defines the page size, typically a
-  power of 2 (making address fiddling easy) ranging from 512B to 8192B (0.5kB --
-  8kB)
++ Hardware support required &mdash; frequently defines the page size, typically
+  a power of 2 (making address fiddling easy) ranging from 512B to 8192B (0.5kB
+  &mdash; 8kB)
 + Logical address space of $2m$ and page size $2n$ gives $p = m-n$ bits and $o =
    m$ bits
 + Note that paging is itself a form of dynamic relocation: simply change page
@@ -216,7 +216,7 @@ when executing in kernel mode, e.g.,
   <img src="pte.png" />
 </p>
 
-As the address goes through the page hardware, can check protection bits--
+As the address goes through the page hardware, can check protection bits &mdash;
 though note this only gives _page granularity_ protection, not byte granularity
 
 Any attempt to violate protection causes hardware trap to operating system code
@@ -335,7 +335,7 @@ either:
   * Discard unused pages if total demand for pages exceeds physical memory size
   * Or swap out an entire process to free some frames
 
-Modified algorithm: on a page fault we
+Modified algorithm: on a page fault we:
   1. Locate the desired replacement page on disk
   2. Select a free frame for the incoming page:
       1. If there is a free frame use it, otherwise select a victim page to

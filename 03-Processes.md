@@ -31,7 +31,7 @@
 
 The computer is there to execute programs, not the operating system!
 
-Process != Program
+Process `$\neq$` Program
 + A program is __static__, on-disk
 + A process is __dynamic__, a program _in execution_
 
@@ -144,7 +144,7 @@ __NT/2K/XP__:
 
 ## Process Termination
 
-> Occurs under three circumstances:
+> Occurs under three circumstances
 
 1. Process executes last statement and asks the operating system to delete it
 2. Process performs an illegal operation
@@ -171,7 +171,7 @@ NT/2K/XP
     + Another process sends a message
 + Assume OS provides some kind of general-purpose blocking primitive, e.g.,
   `await()`
-+ Need care handling concurrency issues, e.g.
++ Need care handling concurrency issues, e.g.,
 ```
     if(no key being pressed) {
       await(keypress);
@@ -240,7 +240,7 @@ We need multiprogramming to obtain decent overall CPU utilisation
 
 ## Context Switching
 
-<div class="left" style="width:65%">
+<div class="left" style="width:55%">
   <ul>
     <li>To switch between processes, the OS must:</li>
     <ul>
@@ -260,7 +260,7 @@ We need multiprogramming to obtain decent overall CPU utilisation
   </ul>
 </div>
 
-<div class="right" style="layout:float;width:35%">
+<div class="right" style="layout:float;width:45%">
   <img src="pswitch.png" />
 </div>
 

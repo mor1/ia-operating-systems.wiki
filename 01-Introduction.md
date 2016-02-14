@@ -117,20 +117,20 @@ Example is little endian
 ## Numbers
 
 $n$-bit register `$b_{n-1}b_{n-2}...b_1b_0$` can represent `$2^n$` different
-values.
+values
   * `$b_{n-1}$` termed the __Most Significant Bit__ (MSB), and `$b_0$` the
     __Least Significant Bit__ (LSB)
 
-Unsigned numbers: treat the obvious way, i.e.
+Unsigned numbers: treat the obvious way, i.e.,
 `$$val = b_{n-1}2^{n-1} + b_{n-2}2^{n-2} + \cdots + b_{1}2^{1} + b_{0}2^{0}$$`
-e.g. `$1101_{2} = 2^{3} + 2^{2} + 2^{0} = 8 + 4 + 1 = 13$`
+e.g., `$1101_{2} = 2^{3} + 2^{2} + 2^{0} = 8 + 4 + 1 = 13$`
 
 Represents values from `$0$` to `$2^{n-1}$` inclusive. For large numbers, binary
 is unwieldy so use hexadecimal (base 16)
   * To convert, group bits into groups of 4,
-      * e.g. `1111101010$_2$ = 0011|1110|1010$_2$ = 3EA$_{16}$`
-  * Often use `0x` prefix to denote hex, e.g. `0x107`
-  * Can use dot to separate large numbers into 16-bit chunks, e.g. `0x3FF.FFFF`
+      * e.g., `1111101010$_2$ = 0011|1110|1010$_2$ = 3EA$_{16}$`
+  * Often use `0x` prefix to denote hex, e.g., `0x107`
+  * Can use dot to separate large numbers into 16-bit chunks, e.g., `0x3FF.FFFF`
 
 
 ## Signed Numbers
@@ -138,20 +138,20 @@ is unwieldy so use hexadecimal (base 16)
 Two main options:
   * Sign & magnitude:
       * Top (leftmost) bit flags if negative; remaining bits make value
-      * E.g. `10011011$_2$` is `-0011011$_2$ = -27`
+      * E.g., `10011011$_2$` is `-0011011$_2$ = -27`
       * Represents range `$-(2^{n-1} - 1)$` to `$+(2^{n-1}-1)$` and the bonus
         value `-0` (!)
   * 2's complement:
-      * to get `$-x$` from `$x$`, invert every bit and add 1
-      * e.g. `+27 = 00011011$_2$`, `-27 = (11100100$_2$ + 1) = 11100101$_2$`
-      * treat `1000...000$_2$` as `$-2^{n-1}$`
-      * represents range `$-2^{n-1}$` to `$+(2^{n-1}-1)$`
+      * To get `$-x$` from `$x$`, invert every bit and add 1
+      * E.g., `+27 = 00011011$_2$`, `-27 = (11100100$_2$ + 1) = 11100101$_2$`
+      * Treat `1000...000$_2$` as `$-2^{n-1}$`
+      * Represents range `$-2^{n-1}$` to `$+(2^{n-1}-1)$`
 
 
 ## Floating Point
 
-To handle very large or very small numbers, use scientific notation, e.g. `$n =
-m \times 10^{e}$`, with `$m$` the mantissa, `$e$` the exponent e.g. `$C = 3.01
+To handle very large or very small numbers, use scientific notation, e.g., `$n =
+m \times 10^{e}$`, with `$m$` the mantissa, `$e$` the exponent, e.g., `$C = 3.01
 \times 10^{8}$` m/s
 
 <p class="right">
@@ -181,7 +181,7 @@ and how__
 
 Fields in records/structures stored as an offset
 from a base address. In variable size structures, explicitly store addresses
-(pointers) inside structure, e.g.
+(pointers) inside structure, e.g.,
 
 <small class="right">
 
@@ -214,9 +214,9 @@ If example is stored at address 0x1000:
 ## Encoding: Instructions
 
 Instructions comprise:
-  * an __opcode__: specify what to do
-  * zero or more __operands__: where to get values
-  * e.g. `add r1, r2, r3`
+  * An __opcode__: specify what to do
+  * Zero or more __operands__: where to get values
+  * E.g., `add r1, r2, r3`
 
 <p class="center">
   E.g., ARM ALU operations&nbsp;
@@ -274,7 +274,7 @@ Repeat
 
 ## Input/Output Devices
 
-Devices connected to processor via a bus (e.g. ISA, PCI, AGP):
+Devices connected to processor via a bus (e.g., ISA, PCI, AGP):
 
   * Mouse, Keyboard
   * Graphics Card, Sound Card
@@ -282,7 +282,7 @@ Devices connected to processor via a bus (e.g. ISA, PCI, AGP):
   * Network Card, Printer, Modem
   * etc.
 
-Often two or more stages involved (e.g. IDE, SCSI, RS-232, Centronics, etc.)
+Often two or more stages involved (e.g., IDE, SCSI, RS-232, Centronics, etc.)
 
 Connections may be indirect, e.g.,
   * Graphics card (on bus) controls monitor (not on bus)
@@ -292,7 +292,7 @@ Connections may be indirect, e.g.,
 
 Stores 1 or more bytes internally, converting parallel to serial
   * Outputs according to RS-232
-  * Various baud rates (e.g. 1,200 &mdash; 115,200)
+  * Various baud rates (e.g., 1,200 &mdash; 115,200)
   * Slow, simple, and **very useful**
 
 Make up "serial ports" on PC
@@ -323,9 +323,9 @@ Up to around 15,000 rpm, $\sim$2TB per platter, `$\sim$`2Gb/s
 Essentially some RAM (__framebuffer__) and (older) some digital-to-analogue
 circuitry (__RAMDAC__)
   * RAM holds array of pixels: picture elements
-  * Resolutions e.g. 640x480, 800x600, 1024x768, 1280x1024, 1600x1200, ...
+  * Resolutions e.g., 640x480, 800x600, 1024x768, 1280x1024, 1600x1200, ...
   * Depths: 8-bit (LUT), 16-bit (RGB=555), 24-bit (RGB=888), 32-bit (RGBA=888)
-  * Memory requirement = `$x \times y \times \hbox{depth}$`, e.g. 1280x1024 @
+  * Memory requirement = `$x \times y \times \hbox{depth}$`, e.g., 1280x1024 @
     16bpp needs 2560kB
   * Full-screen 50Hz video requires 125 MB/s (or `$\sim$`1Gb/s)
 
@@ -339,7 +339,7 @@ circuitry (__RAMDAC__)
 Collection of shared communication wires: low cost, versatile but potential
 bottleneck. Typically comprises __address lines__ (determine how many devices on
 bus), __data lines__ (determine how many bits transferred at once) and __control lines__, plus power and ground. Operates in a master-slave manner, e.g.,
-  * Master decides to e.g. read some data
+  * Master decides to e.g., read some data
   * Master puts address onto bus and asserts `read`
   * Slave reads address from bus and retrieves data
   * Slave puts data onto bus
@@ -367,7 +367,7 @@ __Memory bus__: to communicate with memory
 
 __PCI__ and __(E)ISA buses__: to communicate with current and legacy devices
 
-__Bridges__ forwards from one side to the other; e.g. to access a device on ISA
+__Bridges__ forwards from one side to the other; e.g., to access a device on ISA
 bus, processor generates magic [physical] address which goes to memory bridge,
 then to PCI bridge, and then to ISA bridge, and finally to ISA device. Same on
 the way back
