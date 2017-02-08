@@ -140,7 +140,7 @@ Solution requires translation between _program_ addresses and _real_ addresses
 which can be done:
 
   * At __compile time__:
-      * Requires knowledge of absolute addresses, e.g. DOS `.com` files
+      * Requires knowledge of absolute addresses, e.g. DOS `.exe` files
   * At __load time__:
       * Find position in memory after loading, update code with correct
         addresses
@@ -166,8 +166,8 @@ Management Unit__ (MMU)
 1. Relocation register holds the value of the base address owned by the process
 2. Relocation register contents are added to each memory address before it is
    sent to memory
-3. e.g. DOS on 80x86 &mdash; 4 relocation registers, logical address is a tuple $(s,
-   o)$
+3. e.g. DOS on 80x86 &mdash; 4 relocation registers, logical address is a tuple
+   $(s, o)$
     + NB. Process never sees physical address &mdash; simply manipulates logical
       addresses
 5. OS has privilege to update relocation register
@@ -199,7 +199,7 @@ Management Unit__ (MMU)
       * e.g. OS/360 MFT
   * Need to protect OS and user processes from malicious programs:
       * Use base and limit registers in MMU
-      * updAte values when a new processes is scheduled
+      * Update values when a new process is scheduled
       * NB. Solving both relocation and protection problems at the same time!
 
 Note:

@@ -113,7 +113,7 @@ After OS/2, MS decide they need "**N**ew **T**echnology":
 ## Other Goals
 
   * __Reliability__: NT uses hardware protection for virtual memory and software
-    protection mechanisms for operationg system resources
+    protection mechanisms for operating system resources
   * __Compatibility__: applications that follow the IEEE 1003.1 (POSIX) standard
     can be compiled to run on NT without changing the source code
   * __Performance__: NT subsystems can communicate with one another via
@@ -272,7 +272,7 @@ On Workstation also get quantum stretching:
     other NT thread
   * 16-Bit Windows Environment:
       * Provided by a VDM that incorporates Windows on Windows
-      * Provides the Windows 3.1 kernel routines and stub routings for window
+      * Provides the Windows 3.1 kernel routines and stub routines for window
         manager and GDI functions
   * The POSIX subsystem is designed to run POSIX applications following the
     POSIX.1 standard which is based on the Unix model

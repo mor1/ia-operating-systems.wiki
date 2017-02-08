@@ -176,7 +176,7 @@ CPU not being used
 
 ## Throughput
 
-> Maximise the number of that that complete their execution per time unit
+> Maximise the number of processes that complete their execution per time unit
 
 Get useful work completed at the highest rate possible
 

@@ -56,11 +56,10 @@ Segments have a **name** (or a **number**) and a **length**. Addresses specify
 **segment**, and **offset** within segment
 
 To access memory, user program specifies _segment + offset_, and the compiler
-(or, as in MULTICS, the OS) translates, in contrast to paging where the user is
-unaware of the memory structure and everything is managed invisibly
+(or, as in MULTICS, the OS) translates
 
-With paging, the user is unaware of memory structure &mdash; everything is managed
-invisibly
+This contrasts with paging where the user is unaware of memory structure &mdash;
+everything is managed invisibly by the OS
 
 
 ----

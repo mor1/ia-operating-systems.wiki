@@ -589,7 +589,7 @@ is
 For our purposes, focus on __the kernel__
 
 
-## In The Beginning. . .
+## In The Beginning...
 
 First stored-program machine (EDSAC, 1949-1955), operated "open shop": user =
 programmer = operator. All programming in machine code (no assembly mnemonics).

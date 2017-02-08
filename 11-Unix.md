@@ -365,8 +365,9 @@ To delete a file, use the `unlink` system call &mdash; from the shell, this is `
  <filename>`
 
 Procedure is:
-  * Check if user has su cient permissions on the file (must have write access)
-  * Check if user has su cient permissions on the directory (must have write
+  * Check if user has sufficient permissions on the file (must have write
+    access)
+  * Check if user has sufficient permissions on the directory (must have write
     access)
   * If ok, remove entry from directory
   * Decrement reference count on inode
@@ -678,7 +679,7 @@ Consider: `ls >temp.txt; wc <temp.txt >results`
       * Base priority level for all processes
       * Priority is lowered if process gets to run
       * Over time, the past is forgotten
-  * But V7 had inflexible IPC, ine cient memory management, and poor kernel
+  * But V7 had inflexible IPC, inefficient memory management, and poor kernel
     concurrency
   * Later versions address these issues.
 
