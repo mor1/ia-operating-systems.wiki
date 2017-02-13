@@ -1,4 +1,4 @@
-# [06] Paging
+# [07] Paging
 
 
 ## Outline
@@ -75,18 +75,18 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.,
 * Memory allocation becomes easier but OS must maintain a page table per process
     * No external fragmentation (in physical memory at least), but get internal
       fragmentation: a process may not use all of final page
-    * Indicates use of small page sizes &mdash; but there's a significant per-page
-      overhead: the __Page Table Entries__ (PTEs) themselves, plus that disk IO
-      is more efficient with larger pages
-    * Typically 2 &mdash; 4kB nowadays (memory is cheaper)
+    * Indicates use of small page sizes &mdash; but there's a significant
+      per-page overhead: the __Page Table Entries__ (PTEs) themselves, plus that
+      disk IO is more efficient with larger pages
+    * Typically 4kB (memory is cheaper)
 
 
 ## Paging Pros and Cons
 
 * Clear separation between user (process) and system (OS) view of memory usage
     * Process sees single logical address space; OS does the hard work
-    * Process cannot address memory they don't own &mdash; cannot reference a page it
-      doesn't have access to
+    * Process cannot address memory they don't own &mdash; cannot reference a
+      page it doesn't have access to
     * OS can map system resources into user address space, e.g., IO buffer
     * OS must keep track of free memory; typically in __frame table__
 * Adds overhead to context switching
@@ -129,7 +129,7 @@ When memory is referenced, present TLB with logical memory address
 As with any cache, what to do when it's full, how are entries shared?
   * If full, discard entries typically Least Recently Used (LRU) policy
   * Context switch requires TLB flush to prevent next process using wrong PTEs
-    &mdash; Mitigate cost through __process tags__ (how?)
+  * Mitigate cost through __process tags__ (how?)
 
 Performance is measured in terms of __hit ratio__, proportion of time a PTE is
 found in TLB. Example:
@@ -160,8 +160,7 @@ main memory
 Solution is to split the PT into several sub-parts, e.g., two, and then page the
 page table:
   * Divide the page number into two parts
-
-    e.g., 20 bit __page number__, 12 bit __page offset__
+      * E.g., 20 bit __page number__, 12 bit __page offset__
   * Then divide the page number into __outer__ and __inner__ parts of 10 bits
     each
 
@@ -183,10 +182,9 @@ For 64 bit architectures, two-level paging is not enough: add further levels.
 Even some 32 bit machines have > 2 levels: SPARC (32 bit) has 3 level paging
 scheme; 68030 has 4 level paging
 
-Note:
-Calculate the performance effect on the previous example with a 4 level PT
-(5. 0.98 × 120ns + 0.02 × 520ns = 128ns)-- 28% slowdown because the TLB saves
-the day
+Note: Calculate the performance effect on the previous example with a 4 level PT
+(5. 0.98 × 120ns + 0.02 × 520ns = 128ns) &ndash; 28% slowdown because the TLB
+saves the day
 
 
 ## Example: x86
@@ -264,7 +262,7 @@ shared code on this laptop. (Though nowadays, see unikernels!)
 ## Virtual Memory
 
 _Virtual addressing_ allows us to introduce the idea of __virtual memory__
-  * Already have valid or invalid page translations; introduce  "non-resident
+  * Already have valid or invalid page translations; introduce  "non-resident"
     designation and put such pages on a non-volatile backing store
   * Processes access non-resident memory just as if it were "the real thing"
 
@@ -330,8 +328,8 @@ explicitly load some core parts of the process first
 ## Page Replacement
 
 To page in from disk, we need a free frame of physical memory to hold the data
-we're reading in &mdash; but in reality, the size of physical memory is limited so
-either:
+we're reading in &mdash; but in reality, the size of physical memory is limited
+so either:
   * Discard unused pages if total demand for pages exceeds physical memory size
   * Or swap out an entire process to free some frames
 
@@ -351,8 +349,9 @@ Modified algorithm: on a page fault we:
 ## Page Replacement
 
 Can reduce overhead by adding a "dirty" bit to PTEs
-  * Can allow us to omit step (2.2) above by only writing out page was modified,
-    or if page was read-only (e.g., code)
+  * Allows us to omit step (2.2) above: only write out page if it was modified
+  * Similarly can omit step (2.2) if page is marked read-only, e.g., contains
+    code
 
 How do we choose our victim page?
   * A key factor in an efficient VM system: evicting a page that we'll need in a
@@ -420,7 +419,7 @@ Impractical on a standard processor
   * Discard from bottom of stack
 
 Problem:
-  * Requires changing (up to) 6 pointers per [new] reference (max 6 pointers)
+  * Requires changing (up to) 6 pointers per [new] reference
   * This is very slow without extensive hardware support
 
 Also impractical on a standard processor
@@ -453,7 +452,7 @@ Instead of just a single bit, the OS:
 
 Then select lowest value page (or one of) to replace
   * Keeps the history for the last 8 clock sweeps
-  * Interpreting bytes as `u_int`s, then LRU page is min(_additional\_bits_)
+  * Interpreting bytes as `u_int`s, then LRU page is $\min($_additional\_bits_$)$
   * May not be unique, but gives a candidate set
 
 
@@ -536,9 +535,10 @@ denial of service
 
 This plot shows page-fault rate against number of physical frames for a
 pseudo-local reference string (note offset _x_ origin). We want to minimise area
-under curve. FIFO could exhibit _Belady's Anomaly_ (but doesn't here). Can see
-that getting frame allocation right has major impact &mdash; much more than which
-algorithm you use!
+under curve. FIFO could exhibit
+_[Belady's Anomaly](https://doi.org/10.1145/363011.363155)_ (but doesn't here).
+Can see that getting frame allocation right has major impact &mdash; much more
+than which algorithm you use!
 
 
 ## Frame Allocation
@@ -634,8 +634,9 @@ We can use the locality of reference principle to help determine how many frames
 a process needs:
   + Define the __Working Set__ (WS) (Denning, 1967)
 
-    _Set of pages that a process needs in store at "the same time" to make any
-    progress_
+> _Set of pages that a process needs in store at "the same time" to make any
+> progress_
+
   + Varies between processes and during execution
   + Assume process moves through phases
   + In each phase, get (spatial) locality of reference
@@ -678,16 +679,16 @@ determine allocation for each process
 
 + Trade-off the size of the PT and the degree of fragmentation as a result
 
-+ Typical values are 512B to 16kB &mdash; but should be reduce the numbers of
-  queries, or ensure that the window is covered
++ Typical values are 512B to 16kB &mdash; but should we reduce the number of
+  faults, or ensure that the window is covered efficiently?
 
 + Larger page size means fewer page faults
     + Historical trend towards larger page sizes
     + Eg., 386: 4kB, 68030: 256B to 32kB
 
-So, a page of 1kB, 56ms for 2 pages of 512B but smaller page allows us to watch
-locality more accurately. Page faults remain costly because CPU and memory much
-much faster than disk
+So, 28ms for a 1kB page, 56ms for two 512B pages &ndash; but the smaller page
+size allows us to watch locality more accurately. Page faults remain costly
+because CPU and memory much much faster than disk
 
 
 ----

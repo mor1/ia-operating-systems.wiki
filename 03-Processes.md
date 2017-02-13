@@ -132,9 +132,8 @@ __NT/2K/XP__:
 
 > Occurs under three circumstances
 
-1. Process executes last statement and asks the operating system to delete it
-   (exit):
-    + Output data from child to parent (wait)
+1. Process executes last statement and asks the OS to delete it (`exit`):
+    + Output data from child to parent (`wait`)
     + Process' resources are deallocated by the OS
 
 
@@ -142,7 +141,7 @@ __NT/2K/XP__:
 
 > Occurs under three circumstances
 
-1. Process executes last statement and asks the operating system to delete it
+1. Process executes last statement and asks the OS to delete it
 2. Process performs an illegal operation, e.g.,
     + Makes an attempt to access memory to which it is not authorised
     + Attempts to execute a privileged instruction
@@ -152,22 +151,19 @@ __NT/2K/XP__:
 
 > Occurs under three circumstances
 
-1. Process executes last statement and asks the operating system to delete it
+1. Process executes last statement and asks the OS to delete it
 2. Process performs an illegal operation
-3. Parent may terminate execution of child processes (abort, kill), e.g. because
+3. Parent may terminate execution of child processes (`abort`, `kill`), e.g.
+   because
     - Child has exceeded allocated resources
     - Task assigned to child is no longer required
     - Parent is exiting ("cascading termination")
 
+#### Examples
 
-### Examples
+Unix: `wait()`, `exit()` and `kill()`
 
-Unix
-+ `wait()`, `exit()` and `kill()`
-
-NT/2K/XP
-+ `ExitProcess()` for self
-+ `TerminateProcess()` for others.
+NT/2K/XP: `ExitProcess()` for self, `TerminateProcess()` for others
 
 
 ## Blocking
@@ -186,17 +182,19 @@ NT/2K/XP
     // handle keyboard input
 ```
   + What happens if a key is pressed at the first `{`?
-  + Complicated! Next year... Ignore for now :)
+  + Complicated! For next year... :)
 
 
 ## CPU IO Burst Cycle
 
 + Process execution consists of a cycle of CPU execution and IO wait
 + Processes can be described as either:
-    1. __IO-bound__: spends more time doing IO that than computation; has many
-       short CPU bursts
-    2. __CPU-bound__: spends more time doing computations; has few very long CPU
-       bursts
+    1. __IO-bound__:
+       + spends more time doing IO than computation
+       + many short CPU bursts
+    2. __CPU-bound__:
+       + spends more time doing computations
+       + a few, very long, CPU bursts
 
 
 ## CPU IO Burst Cycle
@@ -286,8 +284,8 @@ __Context switches__ occur when the OS saves the state of one thread and
 restores the state of another. If between threads in different processes,
 process state also switches
 
-Threads visible to the OS are __kernel threads__ &mdash; may execute in kernel or
-address user space
+Threads visible to the OS are __kernel threads__ &mdash; may execute in kernel
+or address user space
 
 
 ----
@@ -325,8 +323,9 @@ Ignore problems of discovery, identification, errors, etc. for now
 
 In the context of this course, we are concerned with __Inter-Process
 Communication__ (IPC)
-  * What it says on the tin &mdash; communication between processes on the same host
-  * Key point &mdash; it is possible to share memory between those processes
+  * What it says on the tin &mdash; communication between processes on the same
+    host
+  * Key point &mdash; it is possible to _share memory_ between those processes
 
 Given the protection boundaries imposed by the OS, by design, the OS must be
 involved in any communication between processes
@@ -406,7 +405,8 @@ Among the more common ones:
   * `SIGINT`: terminal interrupt (2)
   * `SIGKILL`: terminate the process [cannot be caught or ignored] (9)
   * `SIGTERM`: terminate process (15)
-  * `SIGSEGV`: segmentation fault &mdash; process made an invalid memory reference
+  * `SIGSEGV`: segmentation fault &mdash; process made an invalid memory
+    reference
   * `SIGUSR1/2`: two user signals [system defined numbers]
 
 Use `sigaction(2)` to specify what function the signalled process should invoke
@@ -431,8 +431,8 @@ Coupled with `fork(2)`, can now communicate between processes:
 
 ## Named Pipes / FIFOs
 
-The same as `pipe(2)` &mdash; except that it has a name, and isn't just an array of
-two fds
+The same as `pipe(2)` &mdash; except that it has a name, and isn't just an array
+of two fds
   * This means that the two parties can coordinate without needing to be in a
     parent/child relationship
   * All they need is to share the (path)name of the FIFO
@@ -449,13 +449,13 @@ reading
 
 ## Shared Memory Segments
 
-What it says on the tin &mdash; obtain a segment of memory that is shared between two
-(or more) processes
+What it says on the tin &mdash; obtain a segment of memory that is shared
+between two (or more) processes
   * `shmget(2)` to get a segment
   * `shmat(2)` to attach to it
 
-Then read and write simply via pointers &mdash; need to impose concurrency control to
-avoid collisions though
+Then read and write simply via pointers &mdash; need to impose concurrency
+control to avoid collisions though
 
 Finally:
   * `shmdt(2)` to detach
@@ -470,7 +470,8 @@ __Locking__ can be mandatory (enforced) or advisory (cooperative)
   * Processes can then coordinate over access to files
   * `read(2)`, `write(2)`, `seek(2)` to interact and navigate
 
-__Memory Mapped Files__ present a simpler &mdash; and often more efficient &mdash; API
+__Memory Mapped Files__ present a simpler &mdash; and often more efficient
+&mdash; API
   * `mmap(2)` "maps" a file into memory so you interact with it via a pointer
   * Still need to lock or use some other concurrency control mechanism
 

@@ -9,14 +9,14 @@
       * Covert Channels
   * Low-level Mechanisms
       * IO, Memory, CPU
+  * OS Structures
+      * Dual-mode Operation, Kernels & Microkernels
+      * Mandatory Access Control, `pledge(2)`
   * Authentication
       * User to System, System to User
       * Mutual Suspicion
   * Access Matrix
       * Access Control Lists (ACLs) vs Capabilities
-  * OS Structures
-      * Dual-mode Operation, Kernels & Microkernels
-      * Mandatory Access Control, `pledge(2)`
 
 
 ----
@@ -28,9 +28,9 @@
       * __Design of Protection Systems__
       * __Covert Channels__
   * Low-level Mechanisms
+  * OS Structures
   * Authentication
   * Access Matrix
-  * OS Structures
 
 
 ## What Are We Protecting Against?
@@ -92,7 +92,7 @@ Technical, e.g.,
 
 ## Design of Protection Systems
 
-From [Saltzer & Schroeder, Proc. IEEE, Septempber 1975]:
+From [Saltzer & Schroeder, Proc. IEEE, September 1975]:
   * Design should be public
   * Default should be no access
   * Check for current authority
@@ -110,9 +110,9 @@ From [Saltzer & Schroeder, Proc. IEEE, Septempber 1975]:
   * Protection
   * __Low-level Mechanisms__
       * __IO, Memory, CPU__
+  * OS Structures
   * Authentication
   * Access Matrix
-  * OS Structures
 
 
 ## Protecting IO & Memory
@@ -166,159 +166,15 @@ Requires that only OS can load timer, and that interrupt cannot be masked:
 
 ----
 
-# Authentication
-
-  * Protection
-  * Low-level Mechanisms
-  * __Authentication__
-      * __User to System, System to User__
-      * __Mutual Suspicion__
-  * Access Matrix
-  * OS Structures
-
-
-## Authenticating User to System
-
-Current practice: passwords
-  * But people pick badly
-  * And what about security of password file?
-      * Restrict access to `login` programme (CAP, TITAN)
-      * Store scrambled (Unix) using one-way function
-  * Often now prefer key-based systems (e.g., SSH)
-
-E.g., in Unix:
-  * Password is DES-encrypted 25 times using a 2-byte per-user "salt" to produce
-    a 11 byte string
-  * Salt followed by these 11 bytes are then stored
-
-Enhance with: biometrics, smart cards, etc.
-  * ...though most of these can be stolen
-
-
-## Authenticating User to System
-
-<p class="center" style="width:75%">
-  <small><https://xkcd.com/936/></small>
-  <br />
-  <img src="password_strength.png" />
-</p>
-
-
-## Authentication of System to User
-
-Want to avoid user talking to:
-  * Wrong computer
-  * Right computer, but not the login program
-
-Partial solution in old days for directly wired terminals:
-  * Make login character same as terminal attention, or
-  * Always do a terminal attention before trying login
-  * E.g., Windows NT's `Ctrl-Alt-Del` to login &mdash; no-one else can trap it
-
-But, today micros used as terminals
-  * Local software may have been changed &mdash; so carry your own copy of the
-    terminal program
-  * ...but hardware / firmware in public machine may also have been modified
-  * Wiretapping is easy
-
-(When your bank phones, how do you know it's them?)
-
-
-## Mutual suspicion
-
-Encourage lots and lots of suspicion:
-  * System of user
-  * Users of each other
-  * User of system
-
-Also, called programs should be suspicious of caller
-  * E.g., OS calls always need to check parameters
-
-And caller should be suspicious of called program
-  * E.g., Trojan horse: a "useful" looking program, a game perhaps
-  * When called by user (in many systems), inherits their privileges
-  * Can then copy files, modify files, change password, send mail, etc...
-  * E.g. Multics editor trojan horse, copied files as well as edited.
-
-
-----
-
-# Access Matrix
-
-  * Protection
-  * Low-level Mechanisms
-  * Authentication
-  * __Access Matrix__
-      * __Access Control Lists (ACLs) vs Capabilities__
-  * OS Structures
-
-
-## Access Matrix
-
-A matrix of __subjects__ against __objects__.
-
-__Subject__ (or __principal__) might be:
-  * Users e.g. by uid, or sets thereof
-  * Executing process in a protection domain, or sets thereof
-
-__Objects__ are things like:
-  * Files, devices
-  * Domains, processes
-  * Message ports (in microkernels)
-
-Matrix is large and sparse so don't store it all. Two common representations:
-  1. By object: store list of subjects and rights with each object: __Access
-     Control List__ (ACL)
-  2. By subject: store list of objects and rights with each subject:
-     __Capabilities__
-
-
-## Access Control Lists
-
-Often used in storage systems:
-  * System naming scheme provides for ACL to be inserted in naming path, e.g.
-    files
-  * If ACLs stored on disk, check is made in software, so use only on low duty
-    cycle
-  * For higher duty cycle must cache results of check
-  * E.g. Multics: open file is a memory "segment" (see later) &mdash; on first
-    reference, causes a fault which raises an interrupt which allows OS to check
-    against ACL
-
-ACL is checked when file opened for read or write, or when code file is to be
-executed
-
-In (e.g.) Unix, access control is by program, allowing arbitrary policies
-
-
-## Capabilities
-
-Associated with active subjects, so:
-  * Store in address space of subject
-  * Must make sure subject can't forge capabilities
-  * Easily accessible to hardware
-  * Can be used with high duty cycle e.g. as part of addressing hardware
-
-Hardware capabilities:
-  * Have special machine instructions to modify (restrict) capabilities
-  * Support passing of capabilities on procedure (program) call
-
-Software capabilities:
-  * Checked by encryption
-  * Nice for distributed systems
-
-
-----
-
 # OS Structures
 
   * Protection
   * Low-level Mechanisms
-  * Authentication
-  * Access Matrix
   * __OS Structures__
       * __Dual-mode Operation, Kernels & Microkernels__
       * __Mandatory Access Control, `pledge(2)`__
+  * Authentication
+  * Access Matrix
 
 
 ## Dual-Mode Operation
@@ -337,7 +193,7 @@ Simply want to stop buggy (or malicious) program from doing bad things
   * Make certain instructions only possible in kernel mode, indicated by __mode
     bit__
 
-E.g., x86: Rings 0--3, ARM has two modes plus `IRQ`, `Abort` and `FIQ`
+E.g., x86: Rings 0&mdash;3, ARM has two modes plus `IRQ`, `Abort` and `FIQ`
 
 Often "nested" (per x86 rings): further inside can do strictly more. Not ideal
 &mdash; e.g., stop kernel messing with applications &mdash; but
@@ -468,6 +324,151 @@ of system call they wish to use at any point, e.g., `stdio`, `route`, `inet`
 
 ----
 
+# Authentication
+
+  * Protection
+  * Low-level Mechanisms
+  * OS Structures
+  * __Authentication__
+      * __User to System, System to User__
+      * __Mutual Suspicion__
+  * Access Matrix
+
+
+## Authenticating User to System
+
+Current practice: passwords
+  * But people pick badly
+  * And what about security of password file?
+      * Restrict access to `login` programme (CAP, TITAN)
+      * Store scrambled (Unix) using one-way function
+  * Often now prefer key-based systems (e.g., SSH)
+
+E.g., in Unix:
+  * Password is DES-encrypted 25 times using a 2-byte per-user "salt" to produce
+    a 11 byte string
+  * Salt followed by these 11 bytes are then stored
+
+Enhance with: biometrics, smart cards, etc.
+  * ...though most of these can be stolen
+
+
+## Authenticating User to System
+
+<p class="center" style="width:75%">
+  <small><https://xkcd.com/936/></small>
+  <br />
+  <img src="password_strength.png" />
+</p>
+
+
+## Authentication of System to User
+
+Want to avoid user talking to:
+  * Wrong computer
+  * Right computer, but not the login program
+
+Partial solution in old days for directly wired terminals:
+  * Make login character same as terminal attention, or
+  * Always do a terminal attention before trying login
+  * E.g., Windows NT's `Ctrl-Alt-Del` to login &mdash; no-one else can trap it
+
+But, today micros used as terminals
+  * Local software may have been changed &mdash; so carry your own copy of the
+    terminal program
+  * ...but hardware / firmware in public machine may also have been modified
+  * Wiretapping is easy
+
+(When your bank phones, how do you know it's them?)
+
+
+## Mutual suspicion
+
+Encourage lots and lots of suspicion:
+  * System of user
+  * Users of each other
+  * User of system
+
+Also, called programs should be suspicious of caller
+  * E.g., OS calls always need to check parameters
+
+And caller should be suspicious of called program
+  * E.g., Trojan horse: a "useful" looking program, a game perhaps, inherits
+    user privileges when called
+  * Can then copy files, modify files, change password, send mail, etc...
+  * E.g. Multics editor trojan horse, copied files as well as edited.
+
+
+----
+
+# Access Matrix
+
+  * Protection
+  * Low-level Mechanisms
+  * OS Structures
+  * Authentication
+  * __Access Matrix__
+      * __Access Control Lists (ACLs) vs Capabilities__
+
+
+## Access Matrix
+
+A matrix of __subjects__ against __objects__.
+
+__Subject__ (or __principal__) might be:
+  * Users e.g. by UID, or sets thereof
+  * Executing process in a protection domain, or sets thereof
+
+__Objects__ are things like:
+  * Files, devices
+  * Domains, processes
+  * Message ports (in microkernels)
+
+Matrix is large and sparse so don't store it all. Two common representations:
+  1. By _object_ (__Access Control List__): store list of subjects and rights
+     with each object
+  2. By _subject_ (__Capabilities__): store list of objects and rights with each
+     subject
+
+
+
+## Access Control Lists
+
+Often used in storage systems:
+  * System naming scheme provides for ACL to be inserted in naming path, e.g.
+    files
+  * If ACLs stored on disk, check is made in software, so use only on low duty
+    cycle
+  * For higher duty cycle must cache results of check
+  * E.g. Multics: open file is a memory "segment" (see later) &mdash; on first
+    reference, causes a fault which raises an interrupt which allows OS to check
+    against ACL
+
+ACL is checked when file opened for read or write, or when code file is to be
+executed
+
+In (e.g.) Unix, access control is by program, allowing arbitrary policies
+
+
+## Capabilities
+
+Associated with active subjects, so:
+  * Store in address space of subject
+  * Must make sure subject can't forge capabilities
+  * Easily accessible to hardware
+  * Can be used with high duty cycle e.g. as part of addressing hardware
+
+Hardware capabilities:
+  * Have special machine instructions to modify (restrict) capabilities
+  * Support passing of capabilities on procedure (program) call
+
+Software capabilities:
+  * Checked by encryption
+  * Nice for distributed systems
+
+
+----
+
 # Summary
 
   * Protection
@@ -476,11 +477,11 @@ of system call they wish to use at any point, e.g., `stdio`, `route`, `inet`
       * Covert Channels
   * Low-level Mechanisms
       * IO, Memory, CPU
+  * OS Structures
+      * Dual-mode Operation, Kernels & Microkernels
+      * Mandatory Access Control, `pledge(2)`
   * Authentication
       * User to System, System to User
       * Mutual Suspicion
   * Access Matrix
       * Access Control Lists (ACLs) vs Capabilities
-  * OS Structures
-      * Dual-mode Operation, Kernels & Microkernels
-      * Mandatory Access Control, `pledge(2)`

@@ -1,4 +1,4 @@
-# [05] Virtual Addressing
+# [06] Virtual Addressing
 
 
 ## Outline
@@ -63,7 +63,7 @@ In a multiprogramming system, have many processes in memory simultaneously
 
   * Protect one process from others
   * May also want sophisticated `RWX` protection on small memory units
-  * A process should not modify its own code (yuck)
+  * A process should not modify its own code (...yuck...)
   * Dynamically computed addresses (array subscripts) should be checked for
     sanity
 
@@ -237,11 +237,11 @@ MVT):
 
 ----
 
-1. first and best fit perform better statistically both in time and space
+1. First and Best fit perform better statistically both in time and space
    utilisation &mdash; typically for $N$ allocated blocks have another 0.5$N$ in
    wasted space using first fit
 2. Which is better depends on pattern of process swapping
-3. Can use buddy system to make allocation faster
+3. Can use _buddy system_ to make allocation faster
 3. When process terminates its memory returns onto the free list, coalescing
    holes where appropriate
 
@@ -271,7 +271,7 @@ are loaded they leave little fragments which may not be used. Can eventually
 block due to insufficient memory to swap in
 
 External fragmentation exists when the total available memory is sufficient for
-a request, but is unusable because it is split into many holes
+a request, but is unusable as it is split into many holes
 
 Can also have problems with tiny holes when keeping track of hole costs more
 memory than hole! Requires periodic compaction

@@ -1,4 +1,4 @@
-# [08] IO Subsystem
+# [09] IO Subsystem
 
 
 ## Outline
@@ -258,7 +258,6 @@ A crude performance comparison between  no buffering and single buffering:
     consuming from an only partially filled buffer
 
 &nbsp;
-
 ## Circular buffering
 
   * Allows consumption from the buffer at a fixed rate, potentially lower than

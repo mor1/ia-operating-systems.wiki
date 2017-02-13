@@ -1,4 +1,4 @@
-# [07] Segmentation
+# [08] Segmentation
 
 
 ## Outline
@@ -115,8 +115,8 @@ Maintain a __Segment Table__ for each process:
 
 ----
 
-* The two operations $b_s,d$ and $0 \leq d < l_s$ can be done simultaneously to
-  save time
+* The two operations $b_s,d$ (concatenation) and $0 \leq d < l_s$ can be done
+  simultaneously to save time
 * Still requires 2 memory references per lookup though, so care needed
 * E.g., Use a set of associative registers to hold most recently used ST entries
 * Similar performance gains to the TLB description earlier
@@ -147,8 +147,8 @@ __Protection bits__ associated with each ST entry checked in usual way, e.g.,
 instruction segments should not be self-modifying, so are protected against
 writes
 
-Could go further &mdash; e.g., place every array in its own segment so that array
-limits can be checked by the hardware
+Could go further &mdash; e.g., place every array in its own segment so that
+array limits can be checked by the hardware
 
 
 ## Sharing
@@ -281,8 +281,10 @@ segmentation hardware
       * Portability: how much memory does a "standard" machine have?
   * Avoid problems by separating concepts of virtual (logical) and physical
     addresses (Atlas computer, 1962)
-  * Needham's comment "_every problem in computer science can be solved by an
-    extra level of indirection_"
+  * Needham's comment
+
+  > "_every problem in computer science can be solved by an extra level of
+  > indirection_"
 
 
 ## Summary: Virtual to Physical Address Mapping
@@ -306,7 +308,7 @@ segmentation hardware
 ## Summary: Implementation Considerations
 
   * __Hardware support__
-      * Simple base reg enough for partitioning
+      * Simple base register enough for partitioning
       * Segmentation and paging need large tables
   * __Performance__
       * Complex algorithms need more lookups per reference plus hardware support

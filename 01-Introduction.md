@@ -23,27 +23,27 @@
 
 # Course Summary
 
-|     | I                  | Protection                                                      |
-| --- | ------------------ | --------------------------------------------------------------- |
-|  02 | Protection         | What is the  OS protecting?                                     |
-|  03 | Processes          | On what does the OS operate?                                    |
-|  04 | Scheduling         | What does the OS run next?                                      |
-|     | __II__             | __Memory Management__                                           |
-|  05 | Virtual Addressing | How does the OS protect processes from each other?              |
-|  06 | Paging             | How to manage virtual addresses from a machine perspective?     |
-|  07 | Segmentation       | How to manage virtual addresses from a programmer perspective?  |
+|     | I                     | __Processor__                                                   |
+| --- | ------------------    | --------------------------------------------------------------- |
+|  02 | Protection            | What is the OS protecting?                                      |
+|  03 | Processes             | On what does the OS operate?                                    |
+|  04 | Scheduling            | What does the OS run next?                                      |
+|  05 | Scheduling Algorithms | How does it choose?                                             |
+|     | __II__                | __Memory Management__                                           |
+|  06 | Virtual Addressing    | How does the OS protect processes from each other?              |
+|  07 | Paging                | How to manage virtual addresses from a machine perspective?     |
+|  08 | Segmentation          | How to manage virtual addresses from a programmer perspective?  |
 
 
 # Course Summary
 
 |     | __III__            | __Input/Output__                                                |
 | --- | ------------------ | --------------------------------------------------------------- |
-|  08 | IO Subsystem       | How does the OS interact with the outside world?                |
-|  09 | Storage            | How does the OS manage persistence for processes?               |
-|  10 | Communications     | How does the OS provide communication between processes?        |
-|     | __IV__             | __Case Studies__                                                |
-|  11 | Unix               | Putting it together I                                           |
-|  12 | Windows NT         | Putting it together II                                          |
+|  09 | IO Subsystem       | How does the OS interact with the outside world?                |
+|  10 | Storage            | How does the OS manage persistence for processes?               |
+|     | __IV__             | __Case Study__                                                  |
+|  11 | Unix I             | Putting it together: Design, Filesystem                         |
+|  12 | Unix II            | Putting it together: IO, Processes, Shell                       |
 
 
 ## Recommended Reading
@@ -81,11 +81,12 @@ Two main standards:
   * ASCII: 7-bit code holding (American) letters, numbers, punctuation and a few
     other characters. Regional 8-bit variations. Competitors included EBCDIC
     (IBM; very odd, not all characters contiguous)
-  * Unicode: 16-bit code supporting practically all international alphabets and
-    symbols
+  * Unicode: 8-, 12- or 32-bit code intended to support all international
+    alphabets and symbols
 
 ASCII used to be widespread default. Unicode now becoming popular (esp. UTF-8):
-  * Unicode 2.0 has 38,885 characters assigned out of potential 65,536
+  * Unicode 9.0 has 128,172 characters assigned out of potential 1,114,112 code
+    points (`$0_{16}$` &mdash; `$10FFFF_{16}$`)
   * Commonly use the 8-bit transformation format called UTF-8; superset of ASCII
     which includes "enough" to get by for Roman languages and regional currency
     symbols, etc.
@@ -97,18 +98,19 @@ Low 128 bits map direct to ASCII which is useful for backward compatibility
 
 Variable length: all other characters are encoded as `<len> <codes>`, where
 `0xC0 $\leq$ len $\leq$ 0xFD` encoding the length, while `0x80 $\leq$ codes
-$\leq$ 0xFD`. Top two bytes unused
+$\leq$ 0xFD`. Top two bytes unused. Also have UTF-16 and UTF-32.
 
-Also have UCS-2 (2 byte encoding) which is fixed length, and UCS-4 (4 byte
-encoding) which is barking mad. Unicode includes directionality, whether text
-should be displayed right-to-left, or top-to-bottom, etc.
+Unicode distinguishes _character_ (smallest meaningful semantic unit),
+_codepoint_ (its encoding) and _glyph_ (character rendering, including
+directionality, whether text should be displayed right-to-left, or
+top-to-bottom, etc.)
 
 <p class="left">
   <img src="text.png"/>
 </p>
 
 Both ASCII and Unicode are represented in memory as either strings or arrays:
-e.g. "Pub Time!"
+e.g. "Pub Time!" (`0x50`=`'P'`, `0x75`=`'u'`, etc)
 
 Since |character| `$<$` |machine word size|, need to be careful with endianness.
 Example is little endian
@@ -140,7 +142,7 @@ Two main options:
       * Top (leftmost) bit flags if negative; remaining bits make value
       * E.g., `10011011$_2$` is `-0011011$_2$ = -27`
       * Represents range `$-(2^{n-1} - 1)$` to `$+(2^{n-1}-1)$` and the bonus
-        value `-0` (!)
+        value `$-0$` (!)
   * 2's complement:
       * To get `$-x$` from `$x$`, invert every bit and add 1
       * E.g., `+27 = 00011011$_2$`, `-27 = (11100100$_2$ + 1) = 11100101$_2$`
@@ -278,7 +280,7 @@ Devices connected to processor via a bus (e.g., ISA, PCI, AGP):
 
   * Mouse, Keyboard
   * Graphics Card, Sound Card
-  * Floppy drive, Hard-Disk, CD-Rom
+  * Floppy Drive, Hard Disk Drive, CD-ROM
   * Network Card, Printer, Modem
   * etc.
 
@@ -338,7 +340,8 @@ circuitry (__RAMDAC__)
 
 Collection of shared communication wires: low cost, versatile but potential
 bottleneck. Typically comprises __address lines__ (determine how many devices on
-bus), __data lines__ (determine how many bits transferred at once) and __control lines__, plus power and ground. Operates in a master-slave manner, e.g.,
+bus), __data lines__ (determine how many bits transferred at once) and __control
+lines__, plus power and ground. Operates in a master-slave manner, e.g.,
   * Master decides to e.g., read some data
   * Master puts address onto bus and asserts `read`
   * Slave reads address from bus and retrieves data
@@ -507,9 +510,9 @@ whether the __distribution__ of values is also of interest
 
 ## Caching & Buffering
 
-A common system design problem is to handle __impedance mismatch__ &mdash; a term
-abused from electrical engineering &mdash; where two components are operating at
-different speeds (latencies, bandwidths). Common approaches are:
+A common system design problem is to handle __impedance mismatch__ &mdash; a
+term abused from electrical engineering &mdash; where two components are
+operating at different speeds (latencies, bandwidths). Common approaches are:
 
   * __Caching__, where a small amount of higher-performance storage is used to
     mask the performance impact of a larger lower-performance component. Relies
@@ -562,8 +565,8 @@ Often find that __optimising the common case__ gets most of the benefit anyway
 Objectives:
   * __Convenience__ &mdash; hide all the gunk we've just recapped
   * __Efficiency__ &mdash; only does articulation work so minimise overheads
-  * __Extensibility__ &mdash; need to evolve to meet changing application demands and
-    resource constraints
+  * __Extensibility__ &mdash; need to evolve to meet changing application
+    demands and resource constraints
 
 There's an analogy to a government: does no useful work, simply legislates on
 resource use by competing applications with the intent of achieving best
@@ -581,21 +584,21 @@ function of system (society) through policy
 The Operating System (OS) controls all execution, multiplexes resources between
 applications, and abstracts away from complexity
 
-Consider the last point particularly &mdash; typically involves libraries and tools
-provided as part of the OS, in addition to a kernel (e.g., `glibc` &mdash; but what
-about language runtime?). Thus no-one really agrees __precisely__ what the OS
-is
+Consider the last point particularly &mdash; typically involves libraries and
+tools provided as part of the OS, in addition to a kernel (e.g., `glibc` &mdash;
+but what about language runtime?). Thus no-one really agrees __precisely__ what
+the OS is
 
 For our purposes, focus on __the kernel__
 
 
 ## In The Beginning...
 
-First stored-program machine (EDSAC, 1949-1955), operated "open shop": user =
-programmer = operator. All programming in machine code (no assembly mnemonics).
-Users sign up for blocks of time to do development, debugging, etc. To reduce
-costs, hire a separate (relatively unskilled) operator: management happy,
-everyone else hates it. Also reduces "interactivity" so CPU utilisation reduces
+First stored-program machine (EDSAC, 1949&ndash;1955), operated "open shop":
+user = programmer = operator. All programming in machine code. Users sign up for
+blocks of time to do development, debugging, etc. To reduce costs, hire a
+separate (relatively unskilled) operator: management happy, everyone else hates
+it. Also reduces "interactivity" so CPU utilisation reduces
 
 ## Batch Systems
 
@@ -625,7 +628,7 @@ had `$JOB`, `$FTN`, `$RUN`, `$DATA`, `$END`, with `$FTN` being optional for
 assembly programs
 
 But! Need to "trust" the job will give control back to monitor, and devices
-still slow compared to CPU though...
+still slow compared to CPU...
 
 
 ## Multi-Programming
