@@ -262,8 +262,7 @@ A crude performance comparison between  no buffering and single buffering:
 
   * Allows consumption from the buffer at a fixed rate, potentially lower than
     the __burst rate__ of arriving data
-  * Typically use circular linked list which is equivalent to a FIFO buffer with
-    queue length
+  * Often use circular linked list $\sim$ FIFO buffer with queue length
 
 
 ## Other Issues

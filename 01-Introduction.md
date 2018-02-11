@@ -48,14 +48,14 @@
 
 ## Recommended Reading
 
-  * Tannenbaum A S. (1990) _Structured Computer Organization (3rd Ed.)_
+  * Tannenbaum, A.S., (1990) _Structured Computer Organization (3rd Ed.)_
     Prentice-Hall 1990
-  * Patterson D and Hennessy J. (1998) _Computer Organization & Design (2rd
+  * Patterson, D., and Hennessy, J. (1998) _Computer Organization & Design (2rd
     Ed.)_ Morgan Kaufmann
-  * Bacon J (1997) [and Harris T. (2003)] _Concurrent Systems_
+  * Bacon, J. (1997) [and Harris, T. (2003)] _Concurrent Systems_
     [or _Operating Systems_]. Addison Wesley
-  * Silberschatz A, Peterson J and Galvin P. (1998) _Operating Systems Concepts
-    (5th Ed.)_ Addison Wesley
+  * Silberschatz, A., Peterson, J., and Galvin, P. (1998) _Operating Systems
+    Concepts (5th Ed.)_ Addison Wesley
   * Leffler, S. (1989). _The Design and Implementation of the 4.3BSD Unix
     Operating System_ Addison-Wesley
   * McKusick, M.K., Neville-Neil, G.N. & Watson, R.N.M. (2014) _The Design and
@@ -153,7 +153,7 @@ Two main options:
 ## Floating Point
 
 To handle very large or very small numbers, use scientific notation, e.g., `$n =
-m \times 10^{e}$`, with `$m$` the mantissa, `$e$` the exponent, e.g., `$C = 3.01
+m \times 10^{e}$` with `$m$` the mantissa, `$e$` the exponent, e.g., `$C = 3.01
 \times 10^{8}$` m/s
 
 <p class="right">
@@ -173,17 +173,17 @@ IEEE floating point reserves `$e = 0$` and `$e = \max$`:
 Normal positive range `$ [ 2^{-126}, \sim 2^{128} ] $` for single, or `$
 [ 2^{-1022}, \sim 2^{1024} ] $` for double
 
-NB. still only `$2^{32}$`/`$2^{64}$` values &mdash; just spread out
+NB. still only `$2^{32}$` or `$2^{64}$` values &mdash; just spread out
 
 
 ## Data Structures
 
-__Not interpreted by machine &mdash; up to programmer (or, compiler) where things go,
-and how__
+__Not interpreted by machine &mdash; up to programmer (or compiler) where things
+go, and how__
 
-Fields in records/structures stored as an offset
-from a base address. In variable size structures, explicitly store addresses
-(pointers) inside structure, e.g.,
+Fields in records/structures stored as an offset from a base address. In
+variable size structures, explicitly store addresses (pointers) inside
+structure, e.g.,
 
 <small class="right">
 
@@ -349,7 +349,7 @@ lines__, plus power and ground. Operates in a master-slave manner, e.g.,
   * Master reads data from bus
 
 Mean we don't need wires everywhere! Also  can define bus protocol and then do
-"plug'n'play"
+plug'n'play
 
 
 ## Bus Hierarchy

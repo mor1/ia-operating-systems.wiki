@@ -160,8 +160,8 @@ A preemptive scheduling scheme for time-sharing systems.
 
 Round robin has some nice properties:
 
-+ Fair: given n processes in the ready queue and time quantum q, each process
-  gets $1/n^{th}$ of the CPU
++ Fair: given $n$ processes in the ready queue and time quantum $q$, each
+  process gets $1/n^{th}$ of the CPU
 + Live: no process waits more than $(n - 1)q$ time units before receiving a CPU
   allocation
 + Typically get higher average turnaround time than SRTF, but better average

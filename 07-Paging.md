@@ -60,7 +60,7 @@ Another solution is to allow a process to exist in non-contiguous memory, i.e.,
   a power of 2 (making address fiddling easy) ranging from 512B to 8192B (0.5kB
   &mdash; 8kB)
 + Logical address space of $2^m$ and page size $2^n$ gives $p = m-n$ bits and $o
-  = m$ bits
+  = n$ bits
 + Note that paging is itself a form of dynamic relocation: simply change page
   table to reflect movement of page in memory. This is similar to using a set of
   _base + limit_ registers for each page in memory
