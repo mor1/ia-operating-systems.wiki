@@ -142,7 +142,7 @@ the file on-disk. What are the requirements?
   * __Two-level directory__: one directory per user
       * access via pathname (e.g., `bob:hello.java`)
       * can have same filename for different user
-      * ... but still no grouping capability.
+      * ... but still no grouping capability
 
 Add a general  hierarchy for more flexibility
 
