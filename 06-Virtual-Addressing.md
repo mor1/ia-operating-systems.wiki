@@ -140,7 +140,7 @@ Solution requires translation between _program_ addresses and _real_ addresses
 which can be done:
 
   * At __compile time__:
-      * Requires knowledge of absolute addresses, e.g. DOS `.exe` files
+      * Requires knowledge of absolute addresses, e.g. DOS `.EXE` files
   * At __load time__:
       * Find position in memory after loading, update code with correct
         addresses
@@ -152,6 +152,21 @@ which can be done:
       * No changes at all required to program itself
       * The most popular and flexible scheme, providing we have the requisite
         hardware (MMU)
+
+Note that, nowadays, tend not to use only one of these for everything anyway -- will use a mixture.
+
+<!--
+> Chisnall: In the notes regarding the address binding problem, the behaviour of
+> DOS .COM and .EXE files is the wrong way around (.COM files are the ones that
+> are relocatable but can only live in a 64KB segment, .EXE files are statically
+> linked at a fixed address in the low 640KB of RAM). If there is an exam
+> question about this and my students get it the correct way around, will they
+> be penalised?
+
+> If you’re updating them this year, then it might be worth adding a brief note
+> that shared libraries are a thing and that, as a result, most programs don’t
+> actually use a single one of the alternatives for everything.
+-->
 
 
 ## Logical vs Physical Addresses
