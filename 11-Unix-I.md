@@ -124,8 +124,8 @@ Features which were not included: real time, multiprocessor support
 </p>
 
 Clear separation between user and kernel portions was the big difference between
-Unix and contemporary systems &mdash; only the __essential__ features _inside_ OS,
-not the editors, command interpreters, compilers, etc.
+Unix and contemporary systems &mdash; only the __essential__ features _inside_
+OS, not the editors, command interpreters, compilers, etc.
 
 Processes are unit of scheduling and protection: the command interpreter
 ("shell") just a process
@@ -156,7 +156,7 @@ time: most systems lent towards files being composed of records
   * Pros: less stuff to worry about in the kernel; and programmer has
     flexibility to choose format within file!
 
-Represented in user-space by a file descriptor (`fd`) this is just an opaque
+Represented in user-space by a file descriptor (`fd`), simply an opaque
 identifier &mdash; a good technique for  ensuring protection between user and kernel
 
 

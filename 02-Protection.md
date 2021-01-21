@@ -193,7 +193,7 @@ Simply want to stop buggy (or malicious) program from doing bad things
   * Make certain instructions only possible in kernel mode, indicated by __mode
     bit__
 
-E.g., x86: Rings 0&mdash;3, ARM has two modes plus `IRQ`, `Abort` and `FIQ`
+E.g., x86: Rings 0&mdash;3, ARM has seven modes including `IRQ` and `FIQ`
 
 Often "nested" (per x86 rings): further inside can do strictly more. Not ideal
 &mdash; e.g., stop kernel messing with applications &mdash; but
